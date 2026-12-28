@@ -1,16 +1,31 @@
 ---
 interface Props {
   class?: string;
+  heightClass?: string;
   title?: string;
   label1?: string;
   label2?: string;
+  ariaLabel?: string;
 }
 
-const { class: className = '', title = '', label1 = '', label2 = '' } = Astro.props;
+const {
+  class: className = '',
+  heightClass = 'h-[62svh] min-h-[420px] max-h-[760px] sm:h-[68svh] lg:h-[74svh]',
+  title = '',
+  label1 = '',
+  label2 = '',
+  ariaLabel,
+} = Astro.props;
+
+const resolvedAriaLabel =
+  ariaLabel ??
+  (title
+    ? `${title} — interactive generative glyph field animation`
+    : 'Interactive generative glyph field animation');
 ---
 
 <div
-  class={`relative h-[62svh] min-h-[420px] max-h-[760px] w-full overflow-hidden rounded-2xl border border-border bg-black sm:h-[68svh] lg:h-[74svh] ${className}`}
+  class={`relative ${heightClass} w-full overflow-hidden rounded-2xl border border-border bg-black ${className}`}
   data-gic-root
 >
   <glyph-card-black
@@ -18,8 +33,9 @@ const { class: className = '', title = '', label1 = '', label2 = '' } = Astro.pr
     sentence={title}
     label1={label1}
     label2={label2}
-    aria-label={title ? `${title} — interactive generative glyph field animation` : 'Interactive generative glyph field animation'}
+    aria-label={resolvedAriaLabel}
   ></glyph-card-black>
+  <slot />
 </div>
 
 <script>

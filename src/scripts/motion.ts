@@ -56,9 +56,11 @@ if (!prefersReducedMotion) {
 
     container.classList.add('gsap-marquee');
 
+    const duration = Number(container.getAttribute('data-marquee-duration')) || 62;
+
     const tween = gsap.to(track, {
       xPercent: -50,
-      duration: 62,
+      duration,
       ease: 'none',
       repeat: -1,
     });
