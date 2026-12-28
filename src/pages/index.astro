@@ -102,7 +102,8 @@ const instagramUrl = portfolio.brand.socials.instagram;
       <SectionHeader left="PROJECTS" center={portfolio.brand.years} right="BETO.CREATIVE" />
     </div>
 
-    <Marquee text={portfolio.brand.name} repeat={8} size="hero" />
+    <h2 class="sr-only">Projects</h2>
+    <Marquee text="Projects" repeat={8} size="hero" />
 
     <div class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)] pt-14 sm:pt-20">
       <div class="mb-16 max-w-xl sm:mb-24" data-reveal="heading">
@@ -133,31 +134,31 @@ const instagramUrl = portfolio.brand.socials.instagram;
   </section>
 
   <!-- 5. Education -->
-  <section id="education" class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)] pb-24 sm:pb-36">
-    <SectionHeader left="EDUCATION" center="2017 — 2027" right="BETO.CREATIVE" />
+  <section id="education" class="pb-24 sm:pb-36">
+    <div class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)]">
+      <SectionHeader left="EDUCATION" center="2017 — 2027" right="BETO.CREATIVE" />
+    </div>
 
-    <h2
-      class="text-[clamp(2.8rem,9vw,7.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-white"
-      data-reveal="heading"
-    >
-      Education
-    </h2>
+    <h2 class="sr-only">Education</h2>
+    <Marquee text="Education" repeat={8} size="hero" />
 
-    <div class="mt-14 md:ml-[30%] lg:mt-20" data-reveal-group>
-      {portfolio.education.map((edu) => (
-        <div
-          class="grid grid-cols-1 gap-4 border-t border-border py-8 last:border-b sm:grid-cols-12 sm:items-start"
-          data-reveal-item
-        >
-          <span class="font-mono text-xs uppercase tracking-[0.12em] text-muted sm:col-span-3">
-            {edu.period}
-          </span>
-          <span class="text-sm font-medium text-white sm:col-span-3">{edu.role}</span>
-          <p class="text-sm leading-relaxed text-muted sm:col-span-6 sm:text-base">
-            {edu.description}
-          </p>
-        </div>
-      ))}
+    <div class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)] pt-14 lg:pt-20">
+      <div class="md:ml-[30%]" data-reveal-group>
+        {portfolio.education.map((edu) => (
+          <div
+            class="grid grid-cols-1 gap-4 border-t border-border py-8 last:border-b sm:grid-cols-12 sm:items-start"
+            data-reveal-item
+          >
+            <span class="font-mono text-xs uppercase tracking-[0.12em] text-muted sm:col-span-3">
+              {edu.period}
+            </span>
+            <span class="text-sm font-medium text-white sm:col-span-3">{edu.role}</span>
+            <p class="text-sm leading-relaxed text-muted sm:col-span-6 sm:text-base">
+              {edu.description}
+            </p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -189,65 +190,64 @@ const instagramUrl = portfolio.brand.socials.instagram;
   </section>
 
   <!-- 7. Practice / Experience & Selected Stage/Research Archive -->
-  <section id="practice" class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)] pb-24 sm:pb-36">
-    <SectionHeader left="EXPERIENCE" center={portfolio.brand.years} right="BETO.CREATIVE" />
-
-    <div class="mb-14" data-reveal="heading">
-      <h2 class="text-[clamp(2.5rem,7.8vw,6.5rem)] font-semibold leading-[0.94] tracking-[-0.045em] text-white">
-        Experience.
-        <br />
-        Practice
-      </h2>
+  <section id="practice" class="pb-24 sm:pb-36">
+    <div class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)]">
+      <SectionHeader left="EXPERIENCE" center={portfolio.brand.years} right="BETO.CREATIVE" />
     </div>
 
-    <div class="border-b border-border" data-reveal-group>
-      {portfolio.practice.map((item) => (
-        <div
-          class="grid grid-cols-1 gap-2 border-t border-border py-6 sm:grid-cols-12 sm:items-center sm:gap-4 sm:py-7"
-          data-reveal-item
-        >
-          <span class="text-base font-medium text-white sm:col-span-4 sm:text-lg">
-            {item.org}
-          </span>
-          <span class="font-mono text-xs uppercase tracking-[0.1em] text-muted sm:col-span-2">
-            {item.period}
-          </span>
-          <span class="text-sm text-muted sm:col-span-4 sm:text-base">{item.role}</span>
-          <span class="font-mono text-xs uppercase tracking-[0.1em] text-subtle sm:col-span-2 sm:text-right">
-            {item.location}
-          </span>
-        </div>
-      ))}
-    </div>
+    <h2 class="sr-only">Experience</h2>
+    <Marquee text="Experience" repeat={8} size="hero" />
 
-    <div class="mt-20">
-      <div class="mb-6 flex flex-wrap items-baseline justify-between gap-4">
-        <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-          Selected Stage, Visual &amp; Research Works
-        </h3>
-        <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">
-          2024 — 2026
-        </span>
-      </div>
-
+    <div class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)] pt-14 sm:pt-16">
       <div class="border-b border-border" data-reveal-group>
-        {portfolio.selectedArchive.map((entry) => (
+        {portfolio.practice.map((item) => (
           <div
-            class="grid grid-cols-1 gap-1 border-t border-border py-4 sm:grid-cols-12 sm:items-center sm:gap-4"
+            class="grid grid-cols-1 gap-2 border-t border-border py-6 sm:grid-cols-12 sm:items-center sm:gap-4 sm:py-7"
             data-reveal-item
           >
-            <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-subtle sm:col-span-2">
-              {entry.year}
+            <span class="text-base font-medium text-white sm:col-span-4 sm:text-lg">
+              {item.org}
             </span>
-            <span class="text-sm font-medium text-white sm:col-span-4 sm:text-base">
-              {entry.title}
+            <span class="font-mono text-xs uppercase tracking-[0.1em] text-muted sm:col-span-2">
+              {item.period}
             </span>
-            <span class="text-xs text-muted sm:col-span-3 sm:text-sm">{entry.role}</span>
-            <span class="text-xs text-subtle sm:col-span-3 sm:text-right">
-              {entry.venue}
+            <span class="text-sm text-muted sm:col-span-4 sm:text-base">{item.role}</span>
+            <span class="font-mono text-xs uppercase tracking-[0.1em] text-subtle sm:col-span-2 sm:text-right">
+              {item.location}
             </span>
           </div>
         ))}
+      </div>
+
+      <div class="mt-20">
+        <div class="mb-6 flex flex-wrap items-baseline justify-between gap-4">
+          <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+            Selected Stage, Visual &amp; Research Works
+          </h3>
+          <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">
+            2024 — 2026
+          </span>
+        </div>
+
+        <div class="border-b border-border" data-reveal-group>
+          {portfolio.selectedArchive.map((entry) => (
+            <div
+              class="grid grid-cols-1 gap-1 border-t border-border py-4 sm:grid-cols-12 sm:items-center sm:gap-4"
+              data-reveal-item
+            >
+              <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-subtle sm:col-span-2">
+                {entry.year}
+              </span>
+              <span class="text-sm font-medium text-white sm:col-span-4 sm:text-base">
+                {entry.title}
+              </span>
+              <span class="text-xs text-muted sm:col-span-3 sm:text-sm">{entry.role}</span>
+              <span class="text-xs text-subtle sm:col-span-3 sm:text-right">
+                {entry.venue}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </section>
