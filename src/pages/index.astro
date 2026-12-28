@@ -36,26 +36,17 @@ const instagramUrl = portfolio.brand.socials.instagram;
 >
   <!-- 2. Hero — Procedural Generative Identity Canvas -->
   <section id="top" class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)] pt-6 sm:pt-8">
+    <h1 class="sr-only">{portfolio.brand.name}</h1>
+
     <div data-hero-reveal>
-      <GenerativeIdentityCanvas />
+      <GenerativeIdentityCanvas
+        title={portfolio.brand.name}
+        label1={portfolio.brand.role}
+        label2={portfolio.brand.years}
+      />
     </div>
 
-    <div
-      class="mt-6 flex flex-col justify-between gap-3 sm:mt-8 sm:flex-row sm:items-end"
-      data-hero-reveal
-    >
-      <h1
-        class="text-[clamp(3rem,12.5vw,12rem)] font-semibold leading-[0.88] tracking-[-0.055em] text-white"
-      >
-        {portfolio.brand.name}
-      </h1>
-      <div class="pb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:text-right sm:text-[11px]">
-        <span class="block text-white/90">{portfolio.brand.role}</span>
-        <span class="block">{portfolio.brand.years}</span>
-      </div>
-    </div>
-
-    <div class="mt-8 sm:mt-12">
+    <div class="mt-8 sm:mt-10">
       <SectionHeader left="SHORT BIO" center={portfolio.brand.years} right="BETO.CREATIVE" />
     </div>
   </section>

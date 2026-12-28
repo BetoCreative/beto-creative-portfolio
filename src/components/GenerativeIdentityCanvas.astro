@@ -1,9 +1,12 @@
 ---
 interface Props {
   class?: string;
+  title?: string;
+  label1?: string;
+  label2?: string;
 }
 
-const { class: className = '' } = Astro.props;
+const { class: className = '', title = '', label1 = '', label2 = '' } = Astro.props;
 ---
 
 <div
@@ -12,7 +15,10 @@ const { class: className = '' } = Astro.props;
 >
   <glyph-card-black
     class="block h-full w-full"
-    aria-label="Interactive generative glyph field animation"
+    sentence={title}
+    label1={label1}
+    label2={label2}
+    aria-label={title ? `${title} — interactive generative glyph field animation` : 'Interactive generative glyph field animation'}
   ></glyph-card-black>
 </div>
 
