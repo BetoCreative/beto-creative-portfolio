@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import { isPlaceholderUrl, portfolio } from '../data/portfolio';
+import { portfolio } from '../data/portfolio';
 import { withBase } from '../utils/url';
 
 interface Props {
@@ -23,9 +23,11 @@ const siteOrigin = Astro.site ?? new URL('http://localhost:4321');
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 const ogImageUrl = new URL(withBase(ogImage), siteOrigin).toString();
 
-const sameAs = Object.values(portfolio.brand.socials).filter(
-  (url) => !isPlaceholderUrl(url) && /^https?:\/\//i.test(url)
-);
+const sameAs = [
+  portfolio.brand.socials.instagram,
+  portfolio.brand.socials.facebook,
+  portfolio.brand.socials.studioInstagram,
+].filter((url) => /^https?:\/\//i.test(url));
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -33,6 +35,8 @@ const personSchema = {
   name: portfolio.brand.fullName,
   alternateName: portfolio.brand.name,
   jobTitle: portfolio.brand.role,
+  email: portfolio.brand.email,
+  telephone: portfolio.brand.phone,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Iași',

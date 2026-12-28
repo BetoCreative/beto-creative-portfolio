@@ -79,6 +79,22 @@
   color: #000000;
 }
 
+.portrait-reveal-img {
+  filter: grayscale(100%) contrast(1.06);
+  transform: scale(1);
+  transition:
+    filter 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: filter, transform;
+}
+
+.portrait-reveal:hover .portrait-reveal-img,
+.portrait-reveal:focus-visible .portrait-reveal-img,
+.portrait-reveal[data-color-active='true'] .portrait-reveal-img {
+  filter: grayscale(0%) contrast(1);
+  transform: scale(1.015);
+}
+
 @keyframes marquee-scroll {
   from {
     transform: translate3d(0, 0, 0);
@@ -92,7 +108,7 @@
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: marquee-scroll 38s linear infinite;
+  animation: marquee-scroll 64s linear infinite;
 }
 
 .marquee-container:hover .marquee-track {
@@ -123,7 +139,10 @@ html.lenis-active {
   }
 
   .group:hover img,
-  .group:hover [class*="scale-"] {
+  .group:hover [class*="scale-"],
+  .portrait-reveal:hover .portrait-reveal-img,
+  .portrait-reveal:focus-visible .portrait-reveal-img,
+  .portrait-reveal[data-color-active='true'] .portrait-reveal-img {
     transform: none !important;
   }
 }

@@ -71,32 +71,7 @@ writeSvg(
 </svg>`
 );
 
-// 2. Portrait (4:5, 800x1000)
-writeSvg(
-  'assets/portrait/beto-portrait.svg',
-  frameSvg({
-    width: 800,
-    height: 1000,
-    label: 'BIO',
-    palette: LIGHT,
-    body: `
-  <g fill="none" stroke="${LIGHT.hairline}" stroke-width="1.5">
-    <rect x="100" y="110" width="600" height="780" />
-    <line x1="400" y1="110" x2="400" y2="890" />
-    <line x1="100" y1="500" x2="700" y2="500" />
-    <circle cx="400" cy="430" r="240" />
-    <circle cx="400" cy="430" r="175" />
-  </g>
-  <path d="M 400 190 A 240 240 0 0 0 400 670 Z" fill="${LIGHT.ink}" />
-  <circle cx="400" cy="430" r="88" fill="${LIGHT.bg}" stroke="${LIGHT.ink}" stroke-width="2" />
-  <path d="M 400 342 A 88 88 0 0 1 400 518 Z" fill="${LIGHT.ink}" />
-  <rect x="200" y="710" width="400" height="120" rx="60" fill="none" stroke="${LIGHT.ink}" stroke-width="2" />
-  <rect x="200" y="710" width="200" height="120" rx="60" fill="${LIGHT.ink}" />
-    `,
-  })
-);
-
-// 3. Geometric Motif Library for 4:3 (1200x900) Paired Cards
+// 2. Geometric Motif Library for 4:3 (1200x900) Paired Cards
 const motifs = {
   // Split circles + vertical slice
   splitCircles: (p, variant) =>
@@ -306,7 +281,7 @@ const motifs = {
   </g>`,
 };
 
-// 7 Projects (14 files)
+// 9 Projects (18 files)
 const projects = [
   { slug: 'identitati-fragmentate', code: 'P01', motif: 'splitCircles' },
   { slug: 'surogat', code: 'P02', motif: 'nestedSquares' },
@@ -315,6 +290,8 @@ const projects = [
   { slug: 'ziua-in-care-ai-voie-sa-visezi', code: 'P05', motif: 'halfDisc' },
   { slug: 'libera', code: 'P06', motif: 'diagonalSlash' },
   { slug: 'echo-child', code: 'P07', motif: 'roundedCapsules' },
+  { slug: 'feel-the-void', code: 'P08', motif: 'aperture' },
+  { slug: 'ce-facem-cu-ce-am-mostenit', code: 'P09', motif: 'planes' },
 ];
 
 for (const proj of projects) {
@@ -450,4 +427,4 @@ for (const m of motionSlots) {
   );
 }
 
-console.log('Generated 27 standalone monochrome SVG assets.');
+console.log('Generated 30 standalone monochrome SVG assets.');

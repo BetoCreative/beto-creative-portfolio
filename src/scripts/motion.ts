@@ -58,17 +58,17 @@ if (!prefersReducedMotion) {
 
     const tween = gsap.to(track, {
       xPercent: -50,
-      duration: 34,
+      duration: 62,
       ease: 'none',
       repeat: -1,
     });
 
     container.addEventListener('mouseenter', () => {
-      gsap.to(tween, { timeScale: 0.22, duration: 0.65, ease: 'power2.out' });
+      gsap.to(tween, { timeScale: 0.25, duration: 0.75, ease: 'power2.out' });
     });
 
     container.addEventListener('mouseleave', () => {
-      gsap.to(tween, { timeScale: 1, duration: 0.65, ease: 'power2.out' });
+      gsap.to(tween, { timeScale: 1, duration: 0.75, ease: 'power2.out' });
     });
   });
 

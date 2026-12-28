@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GenerativeIdentityCanvas from '../components/GenerativeIdentityCanvas.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import Marquee from '../components/Marquee.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ExhibitionCard from '../components/ExhibitionCard.astro';
 import VideoSlot from '../components/VideoSlot.astro';
-import { isPlaceholderUrl, portfolio } from '../data/portfolio';
+import { portfolio } from '../data/portfolio';
 import { withBase } from '../utils/url';
 
 const projectLayouts = [
@@ -16,60 +17,42 @@ const projectLayouts = [
   'md:col-span-6 lg:col-span-5 lg:col-start-8',
   'md:col-span-6 lg:col-span-5',
   'md:col-span-6 lg:col-span-5 lg:col-start-8',
+  'md:col-span-6 lg:col-span-5',
+  'md:col-span-6 lg:col-span-5 lg:col-start-8',
 ];
 
-const archiveThumbs = [
-  ...portfolio.projects.slice(0, 4).map((p) => ({ src: p.coverA, alt: p.title })),
-];
+const archiveThumbs = portfolio.projects.slice(0, 4).map((p) => ({
+  src: p.coverA,
+  alt: p.title,
+}));
 
 const totalArchiveCount = portfolio.projects.length + portfolio.exhibitions.length;
 const instagramUrl = portfolio.brand.socials.instagram;
-const hasInstagram = !isPlaceholderUrl(instagramUrl);
 ---
 
 <BaseLayout
   title={`${portfolio.brand.name} — ${portfolio.brand.role}`}
   description={portfolio.shortBio}
 >
-  <!-- 2. Hero / Marquee -->
-  <section id="top" class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)] pt-8 sm:pt-12">
-    <div class="grid grid-cols-1 items-end gap-8 md:grid-cols-12">
-      <!-- Stepped Web.Portfolio luminance ramp -->
-      <div class="select-none md:col-span-8" data-hero-reveal>
-        <p class="text-[clamp(2rem,5.2vw,4.5rem)] font-medium leading-[0.94] tracking-[-0.03em] text-dim">
-          Web.Portfolio
-        </p>
-        <p class="text-[clamp(2rem,5.2vw,4.5rem)] font-medium leading-[0.94] tracking-[-0.03em] text-subtle">
-          Web.Portfolio
-        </p>
-        <p class="text-[clamp(2rem,5.2vw,4.5rem)] font-medium leading-[0.94] tracking-[-0.03em] text-muted">
-          Web.Portfolio
-        </p>
-        <p class="text-[clamp(2rem,5.2vw,4.5rem)] font-medium leading-[0.94] tracking-[-0.03em] text-white">
-          Web.Portfolio
-        </p>
-      </div>
-
-      <!-- User-supplied AMF white logo emblem (replaces wireframe ring) -->
-      <div class="flex justify-start md:col-span-4 md:justify-end" data-hero-reveal>
-        <div
-          class="flex aspect-square w-36 items-center justify-center rounded-2xl border border-border bg-surface p-6 sm:w-44 md:w-52"
-        >
-          <img
-            src={withBase('/assets/graphics/amf-logo-white.png')}
-            alt="Amplified Mind Flow (AMF) emblem"
-            class="h-full w-full object-contain"
-          />
-        </div>
-      </div>
+  <!-- 2. Hero — Procedural Generative Identity Canvas -->
+  <section id="top" class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)] pt-6 sm:pt-8">
+    <div data-hero-reveal>
+      <GenerativeIdentityCanvas />
     </div>
 
-    <div class="mt-10 sm:mt-16" data-hero-reveal>
+    <div
+      class="mt-6 flex flex-col justify-between gap-3 sm:mt-8 sm:flex-row sm:items-end"
+      data-hero-reveal
+    >
       <h1
-        class="text-[clamp(3.1rem,13.5vw,13rem)] font-semibold leading-[0.88] tracking-[-0.055em] text-white"
+        class="text-[clamp(3rem,12.5vw,12rem)] font-semibold leading-[0.88] tracking-[-0.055em] text-white"
       >
         {portfolio.brand.name}
       </h1>
+      <div class="pb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:text-right sm:text-[11px]">
+        <span class="block text-white/90">{portfolio.brand.role}</span>
+        <span class="block">{portfolio.brand.years}</span>
+      </div>
     </div>
 
     <div class="mt-8 sm:mt-12">
@@ -77,17 +60,26 @@ const hasInstagram = !isPlaceholderUrl(instagramUrl);
     </div>
   </section>
 
-  <!-- 3. Short Bio -->
+  <!-- 3. Short Bio — Analog Collage Portrait with Monochrome → Color Reveal -->
   <section id="bio" class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)] pb-24 pt-4 sm:pb-36">
     <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start md:gap-12" data-reveal-group>
       <div class="md:col-span-5 lg:col-span-4" data-reveal-item>
-        <div class="overflow-hidden rounded-xl border border-border bg-surface">
+        <button
+          type="button"
+          class="portrait-reveal group block w-full cursor-pointer overflow-hidden rounded-xl border border-border bg-surface text-left"
+          data-portrait-toggle
+          aria-pressed="false"
+          aria-label="Portrait of Robert-Emanuel Rusu (Beto) — hover or tap to toggle color"
+        >
           <img
             src={withBase(portfolio.brand.portrait)}
-            alt={`${portfolio.brand.fullName} portrait`}
-            class="aspect-[4/5] w-full object-cover"
+            alt="Portrait of Robert-Emanuel Rusu (Beto)"
+            class="portrait-reveal-img aspect-square w-full object-cover object-center"
           />
-        </div>
+        </button>
+        <p class="mt-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
+          Hover or tap for color
+        </p>
       </div>
 
       <div
@@ -99,17 +91,15 @@ const hasInstagram = !isPlaceholderUrl(instagramUrl);
         </p>
 
         <div class="mt-10 flex flex-wrap items-center gap-4">
-          <a href="#contact" class="editorial-pill">Contact</a>
-          {hasInstagram && (
-            <a
-              href={instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-mono text-xs uppercase tracking-[0.12em] text-muted underline decoration-border-strong underline-offset-4 transition-colors duration-200 hover:text-white hover:decoration-white"
-            >
-              Instagram ↗
-            </a>
-          )}
+          <a href={withBase('/contact')} class="editorial-pill">Contact</a>
+          <a
+            href={instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-xs uppercase tracking-[0.12em] text-muted underline decoration-border-strong underline-offset-4 transition-colors duration-200 hover:text-white hover:decoration-white"
+          >
+            Instagram ({portfolio.brand.socials.instagramHandle}) ↗
+          </a>
         </div>
       </div>
     </div>
@@ -121,7 +111,7 @@ const hasInstagram = !isPlaceholderUrl(instagramUrl);
       <SectionHeader left="PROJECTS" center={portfolio.brand.years} right="BETO.CREATIVE" />
     </div>
 
-    <Marquee text={portfolio.brand.name} repeat={6} size="hero" />
+    <Marquee text={portfolio.brand.name} repeat={8} size="hero" />
 
     <div class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)] pt-14 sm:pt-20">
       <div class="mb-16 max-w-xl sm:mb-24" data-reveal="heading">
@@ -129,8 +119,8 @@ const hasInstagram = !isPlaceholderUrl(instagramUrl);
           Selected Works — {portfolio.projects.length} Entries
         </p>
         <p class="mt-4 text-base leading-relaxed text-white/85 sm:text-lg">
-          Exploring video installations, architectural projection mapping, generative visuals, and
-          sound-driven spatial environments.
+          Exploring interactive installations, architectural projection mapping, generative visuals,
+          stage video design, and conceptual publishing.
         </p>
         <div class="mt-6">
           <a href={withBase('/gallery')} class="editorial-pill">See Works</a>
@@ -153,7 +143,7 @@ const hasInstagram = !isPlaceholderUrl(instagramUrl);
 
   <!-- 5. Education -->
   <section id="education" class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)] pb-24 sm:pb-36">
-    <SectionHeader left="EDUCATION" center="2023 — PRESENT" right="BETO.CREATIVE" />
+    <SectionHeader left="EDUCATION" center="2017 — 2027" right="BETO.CREATIVE" />
 
     <h2
       class="text-[clamp(2.8rem,9vw,7.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-white"
@@ -207,28 +197,16 @@ const hasInstagram = !isPlaceholderUrl(instagramUrl);
     </div>
   </section>
 
-  <!-- 7. Practice / Experience -->
+  <!-- 7. Practice / Experience & Selected Stage/Research Archive -->
   <section id="practice" class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)] pb-24 sm:pb-36">
     <SectionHeader left="EXPERIENCE" center={portfolio.brand.years} right="BETO.CREATIVE" />
 
-    <div
-      class="mb-14 flex flex-col items-start justify-between gap-8 md:flex-row md:items-end"
-      data-reveal="heading"
-    >
+    <div class="mb-14" data-reveal="heading">
       <h2 class="text-[clamp(2.5rem,7.8vw,6.5rem)] font-semibold leading-[0.94] tracking-[-0.045em] text-white">
         Experience.
         <br />
         Practice
       </h2>
-
-      <div class="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl border border-border bg-surface p-4 sm:h-28 sm:w-28">
-        <img
-          src={withBase('/assets/graphics/amf-logo-white.png')}
-          alt="Amplified Mind Flow (AMF) logo"
-          loading="lazy"
-          class="h-full w-full object-contain"
-        />
-      </div>
     </div>
 
     <div class="border-b border-border" data-reveal-group>
@@ -250,16 +228,47 @@ const hasInstagram = !isPlaceholderUrl(instagramUrl);
         </div>
       ))}
     </div>
+
+    <div class="mt-20">
+      <div class="mb-6 flex flex-wrap items-baseline justify-between gap-4">
+        <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+          Selected Stage, Visual &amp; Research Works
+        </h3>
+        <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">
+          2024 — 2026
+        </span>
+      </div>
+
+      <div class="border-b border-border" data-reveal-group>
+        {portfolio.selectedArchive.map((entry) => (
+          <div
+            class="grid grid-cols-1 gap-1 border-t border-border py-4 sm:grid-cols-12 sm:items-center sm:gap-4"
+            data-reveal-item
+          >
+            <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-subtle sm:col-span-2">
+              {entry.year}
+            </span>
+            <span class="text-sm font-medium text-white sm:col-span-4 sm:text-base">
+              {entry.title}
+            </span>
+            <span class="text-xs text-muted sm:col-span-3 sm:text-sm">{entry.role}</span>
+            <span class="text-xs text-subtle sm:col-span-3 sm:text-right">
+              {entry.venue}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
   </section>
 
-  <!-- 8. Awards & Visual Archive -->
+  <!-- 8. Awards, Grants & Visual Archive -->
   <section id="awards" class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)] pb-24 sm:pb-36">
-    <SectionHeader left="AWARDS" center={portfolio.brand.years} right="VISUAL ARCHIVE" />
+    <SectionHeader left="AWARDS & GRANTS" center="2018 — 2026" right="VISUAL ARCHIVE" />
 
     <div class="border-b border-border" data-reveal-group>
-      {portfolio.awards.map((award) => (
+      {portfolio.awards.map((award, idx) => (
         <div
-          class="grid grid-cols-1 gap-8 border-t border-border py-10 lg:grid-cols-12 lg:items-center"
+          class="grid grid-cols-1 gap-6 border-t border-border py-8 lg:grid-cols-12 lg:items-center"
           data-reveal-item
         >
           <div class="lg:col-span-2">
@@ -269,31 +278,35 @@ const hasInstagram = !isPlaceholderUrl(instagramUrl);
           </div>
 
           <div class="lg:col-span-3">
-            <h3 class="text-2xl font-medium tracking-tight text-white">{award.title}</h3>
+            <h3 class="text-xl font-medium tracking-tight text-white sm:text-2xl">
+              {award.title}
+            </h3>
           </div>
 
-          <div class="lg:col-span-3">
-            <p class="text-sm leading-relaxed text-muted">{award.description}</p>
+          <div class={idx === 0 ? 'lg:col-span-3' : 'lg:col-span-7'}>
+            <p class="text-sm leading-relaxed text-muted sm:text-base">{award.description}</p>
           </div>
 
-          <div class="grid grid-cols-4 gap-2.5 lg:col-span-4">
-            {archiveThumbs.map((thumb) => (
-              <div class="overflow-hidden rounded-lg border border-border bg-surface">
-                <img
-                  src={withBase(thumb.src)}
-                  alt={thumb.alt}
-                  loading="lazy"
-                  class="aspect-[4/3] w-full object-cover"
-                />
-              </div>
-            ))}
-          </div>
+          {idx === 0 && (
+            <div class="grid grid-cols-4 gap-2.5 lg:col-span-4">
+              {archiveThumbs.map((thumb) => (
+                <div class="overflow-hidden rounded-lg border border-border bg-surface">
+                  <img
+                    src={withBase(thumb.src)}
+                    alt={thumb.alt}
+                    loading="lazy"
+                    class="aspect-[4/3] w-full object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       ))}
     </div>
 
     <div class="mt-8 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-      <span>Visual Archive &amp; Collaborations</span>
+      <span>Visual Archive &amp; Distinctions</span>
       <span class="text-white">
         {portfolio.projects.length} Projects · {portfolio.exhibitions.length} Exhibitions · {totalArchiveCount} Total Entries
       </span>
@@ -340,7 +353,7 @@ const hasInstagram = !isPlaceholderUrl(instagramUrl);
       <SectionHeader left="VISUAL JOURNAL" center={portfolio.brand.years} right="EXHIBITIONS" />
     </div>
 
-    <Marquee text="Exhibitions" repeat={6} size="hero" />
+    <Marquee text="Exhibitions" repeat={8} size="hero" />
 
     <div class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)] pt-6" data-reveal-group>
       {portfolio.exhibitions.map((exhibition, idx) => (
@@ -351,4 +364,15 @@ const hasInstagram = !isPlaceholderUrl(instagramUrl);
       ))}
     </div>
   </section>
+
+  <script is:inline>
+    document.querySelectorAll('[data-portrait-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isActive = btn.getAttribute('data-color-active') === 'true';
+        const next = isActive ? 'false' : 'true';
+        btn.setAttribute('data-color-active', next);
+        btn.setAttribute('aria-pressed', next);
+      });
+    });
+  </script>
 </BaseLayout>

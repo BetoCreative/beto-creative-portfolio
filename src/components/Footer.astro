@@ -1,6 +1,6 @@
 ---
 import SectionHeader from './SectionHeader.astro';
-import { isPlaceholderUrl, portfolio } from '../data/portfolio';
+import { portfolio } from '../data/portfolio';
 import { withBase } from '../utils/url';
 
 const stripItems = [
@@ -20,21 +20,19 @@ const quickLinks = [
   { label: 'Home', href: withBase('/') },
   { label: 'Gallery', href: withBase('/gallery') },
   { label: 'Work', href: withBase('/#projects') },
-  { label: 'Contact', href: withBase('/#contact') },
+  { label: 'Contact', href: withBase('/contact') },
 ];
 
 const networks = [
-  { label: 'Instagram', url: portfolio.brand.socials.instagram },
-  { label: 'Instagram (Personal)', url: portfolio.brand.socials.instagramPersonal },
-  { label: 'Facebook', url: portfolio.brand.socials.facebook },
-  { label: 'YouTube', url: portfolio.brand.socials.youtube },
-  { label: 'Social Portal', url: portfolio.brand.socials.socialPortal },
+  { label: `Instagram (${portfolio.brand.socials.instagramHandle})`, url: portfolio.brand.socials.instagram },
+  { label: `Facebook (${portfolio.brand.socials.facebookLabel})`, url: portfolio.brand.socials.facebook },
+  { label: 'Amplified Mind Flow', url: portfolio.brand.socials.studioInstagram },
 ];
 
 const keywords = ['Independent', 'Conceptual', 'Interdisciplinary', 'Creative'];
 ---
 
-<footer id="contact" class="mt-24 bg-black pt-12">
+<footer id="site-footer" class="mt-24 bg-black pt-12">
   <div class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)]">
     <SectionHeader left="FINAL SECTION" center={portfolio.brand.years} right="WRAP" />
   </div>
@@ -58,7 +56,7 @@ const keywords = ['Independent', 'Conceptual', 'Interdisciplinary', 'Creative'];
     </div>
   </div>
 
-  <!-- Full-width inverted white keyword band (matches reference) -->
+  <!-- Full-width inverted white keyword band -->
   <div class="w-full bg-white py-4 text-black sm:py-5">
     <div class="mx-auto flex w-full flex-wrap items-center justify-between gap-4 px-[clamp(1rem,2.5vw,2rem)]">
       {keywords.map((word) => (
@@ -121,30 +119,18 @@ const keywords = ['Independent', 'Conceptual', 'Interdisciplinary', 'Creative'];
           Networks
         </h3>
         <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 sm:justify-end">
-          {networks.map((net) => {
-            const pending = isPlaceholderUrl(net.url);
-            return (
-              <li>
-                {pending ? (
-                  <span
-                    class="cursor-default text-sm text-subtle"
-                    title="Placeholder URL — configure in src/data/portfolio.json"
-                  >
-                    {net.label}
-                  </span>
-                ) : (
-                  <a
-                    href={net.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-sm text-white transition-opacity duration-200 hover:opacity-70"
-                  >
-                    {net.label}
-                  </a>
-                )}
-              </li>
-            );
-          })}
+          {networks.map((net) => (
+            <li>
+              <a
+                href={net.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm text-white transition-opacity duration-200 hover:opacity-70"
+              >
+                {net.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
     </div>

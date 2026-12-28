@@ -4,9 +4,9 @@ A clean, static, self-hostable Swiss/editorial portfolio website for **Beto.Crea
 
 ## 1. Project Overview & Editorial Direction
 
-- **Goal**: Recreate and complete the editorial portfolio structure inspired by the reference Framer layout cadence—translating its 3-column micro-header rhythm (`SECTION | YEAR | BETO.CREATIVE`), stacked hero luminance ramp, custom **AMF** logo mark, staggered project grid, hairline-divided timeline/practice tables, visual journal, and editorial footer—into a clean, zero-dependency-bloat static Astro site.
-- **Visual System**: High-contrast dark editorial palette matching the reference site (`#000000` canvas, `#0D0D0D` / `#161616` surfaces, `#FFFFFF` primary ink, `#8C8C8C` muted ink, `#1F1F1F` hairlines, solid `#FFFFFF` accent band & hover-inverted pill CTAs). Wireframe circular ring removed per user direction; uploaded white AMF logo (`public/assets/graphics/amf-logo-white.png`) integrated. Zero mention of Framer anywhere in the UI.
-- **Single Source of Truth**: All editable artist copy, projects, exhibitions, education, practice, awards, media slots, and links live in `src/data/portfolio.json` (scaffolded in Phase 2, populated with exact real data in Phase 3).
+- **Goal**: Recreate and complete the editorial portfolio structure inspired by the reference layout cadence—translating its 3-column micro-header rhythm (`SECTION | YEAR | BETO.CREATIVE`), procedural monochrome ASCII/stipple identity hero canvas, staggered project grid, hairline-divided timeline/practice tables, visual journal, and editorial footer—into a clean, zero-dependency-bloat static Astro site.
+- **Visual System**: High-contrast dark editorial palette matching the reference site (`#000000` canvas, `#0D0D0D` / `#161616` surfaces, `#FFFFFF` primary ink, `#8C8C8C` muted ink, `#1F1F1F` hairlines, solid `#FFFFFF` accent band & hover-inverted pill CTAs). Procedural Canvas 2D hero relief (`src/components/GenerativeIdentityCanvas.astro`); all AMF emblem assets removed while preserving factual text mentions. Zero mention of Framer anywhere in the UI.
+- **Single Source of Truth**: All editable artist copy, projects, exhibitions, education, practice, awards, media slots, and links live in `src/data/portfolio.json`.
 - **Portability**: Full subpath safety via `withBase(...)` so the exact same codebase deploys cleanly to a GitHub Pages subpath (`/<repo-name>/`) and a root-domain Docker/Nginx home server (`/`).
 
 ## 2. Folder Structure
@@ -23,8 +23,6 @@ beto-portfolio/
 ├── public/
 │   ├── favicon.svg                 # Minimal geometric emblem
 │   └── assets/
-│       ├── graphics/
-│       │   └── amf-logo-white.png  # User-supplied white AMF logo (1994x2000 RGBA)
 │       ├── portrait/
 │       │   └── beto-portrait.svg   # 4:5 (BIO)
 │       ├── projects/               # 7 paired 4:3 covers (P01-A/B … P07-A/B)
@@ -38,11 +36,12 @@ beto-portfolio/
 │   ├── types/
 │   │   └── portfolio.ts            # TypeScript schema matching portfolio.json
 │   ├── data/
-│   │   ├── portfolio.json          # Scaffolded Phase 2 -> Real data Phase 3
+│   │   ├── portfolio.json          # Editable portfolio dataset
 │   │   └── portfolio.ts            # Typed loader + isPlaceholderUrl helper
 │   ├── layouts/
-│   │   └── BaseLayout.astro        # Phase 2
-│   ├── components/                 # Phase 2
+│   │   └── BaseLayout.astro
+│   ├── components/
+│   │   ├── GenerativeIdentityCanvas.astro # Procedural Canvas 2D stipple/ASCII hero
 │   │   ├── SectionHeader.astro
 │   │   ├── Navbar.astro
 │   │   ├── VideoSlot.astro
@@ -51,18 +50,18 @@ beto-portfolio/
 │   │   ├── Marquee.astro
 │   │   └── Footer.astro
 │   └── pages/
-│       ├── index.astro             # Phase 2 full 11-section Home
-│       ├── gallery.astro           # Phase 2 filterable gallery
-│       ├── 404.astro               # Phase 2 custom 404 (/404.html)
-│       ├── work/[slug].astro       # Phase 2 project detail route
-│       └── exhibition/[slug].astro # Phase 2 exhibition detail route
+│       ├── index.astro             # Full 11-section Home
+│       ├── gallery.astro           # Filterable gallery
+│       ├── 404.astro               # Custom 404 (/404.html)
+│       ├── work/[slug].astro       # Project detail route
+│       └── exhibition/[slug].astro # Exhibition detail route
 ├── .github/workflows/
-│   └── deploy-pages.yml            # Added in Phase 5
-├── Dockerfile                      # Added in Phase 5
-├── nginx.conf                      # Added in Phase 5
-├── docker-compose.yml              # Added in Phase 5
-├── .dockerignore                   # Added in Phase 5
-└── .gitignore                      # Added in Phase 5
+│   └── deploy-pages.yml
+├── Dockerfile
+├── nginx.conf
+├── docker-compose.yml
+├── .dockerignore
+└── .gitignore
 ```
 
 ## 3. Design Tokens
@@ -74,8 +73,8 @@ beto-portfolio/
 | `--color-surface-alt` | `#161616` | Elevated secondary dark surfaces |
 | `--color-ink` | `#FFFFFF` | Primary display/body text, solid keyword band, inverted hover fills |
 | `--color-muted` | `#8C8C8C` | Secondary descriptions, dates, micro-labels |
-| `--color-subtle` | `#525252` | Tertiary stepped hero ramp |
-| `--color-dim` | `#262626` | Lowest luminance stepped hero text |
+| `--color-subtle` | `#525252` | Tertiary muted text |
+| `--color-dim` | `#262626` | Dimmed structural accents |
 | `--color-border` | `#1F1F1F` | `1px` structural hairlines & table dividers |
 | `--color-border-strong` | `#333333` | Emphasized dark borders |
 | `--font-sans` | `'Inter Variable', ui-sans-serif, system-ui, sans-serif` | Display headings & editorial body (self-hosted via `@fontsource-variable/inter`) |
@@ -88,7 +87,7 @@ beto-portfolio/
 
 1. `/` — Full 11-section editorial Home:
    1. Sticky minimal `Navbar` (`Beto.Creative`, quick links `Home`, `Gallery`, `Work`, `Contact`, location/role micro-label)
-   2. Hero / Marquee (`Web.Portfolio` stepped ramp, `Beto.Creative` display/marquee, geometric ring + starburst marks, metadata row)
+   2. Hero (`GenerativeIdentityCanvas` procedural ASCII/stipple relief, `Beto.Creative` display title, metadata row)
    3. Short Bio (`beto-portrait.svg`, artist statement, `Contact` pill, Instagram link)
    4. Selected Projects (`Projects`, `2025 — 26`, intro, `SEE WORKS`, staggered dual-image grid linking to `/work/[slug]`)
    5. Education (`2023 — present`, two-column hairline timeline rows)

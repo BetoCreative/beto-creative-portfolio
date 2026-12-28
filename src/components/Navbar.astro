@@ -2,12 +2,22 @@
 import { portfolio } from '../data/portfolio';
 import { withBase } from '../utils/url';
 
+const normalizePath = (p: string) => p.replace(/\/+$/, '') || '/';
+const currentPath = normalizePath(Astro.url.pathname);
+
 const navLinks = [
-  { label: 'Home', href: withBase('/') },
-  { label: 'Gallery', href: withBase('/gallery') },
-  { label: 'Work', href: withBase('/#projects') },
-  { label: 'Contact', href: withBase('/#contact') },
+  { label: 'Home', href: withBase('/'), matchExact: true },
+  { label: 'Gallery', href: withBase('/gallery'), matchExact: false },
+  { label: 'Work', href: withBase('/#projects'), matchExact: false, isHash: true },
+  { label: 'Contact', href: withBase('/contact'), matchExact: false },
 ];
+
+function isActiveLink(link: (typeof navLinks)[number]): boolean {
+  if (link.isHash) return false;
+  const target = normalizePath(link.href);
+  if (link.matchExact) return currentPath === target;
+  return currentPath === target || currentPath.startsWith(`${target}/`);
+}
 ---
 
 <header class="sticky top-0 z-50 border-b border-border bg-black/90 backdrop-blur-md">
@@ -25,14 +35,22 @@ const navLinks = [
       aria-label="Primary navigation"
       class="order-3 col-span-2 flex flex-wrap items-center gap-x-5 gap-y-1 md:order-2 md:col-span-1 md:justify-center"
     >
-      {navLinks.map((link) => (
-        <a
-          href={link.href}
-          class="font-mono text-[11px] uppercase tracking-[0.1em] text-muted transition-colors duration-200 hover:text-white"
-        >
-          {link.label}
-        </a>
-      ))}
+      {navLinks.map((link) => {
+        const active = isActiveLink(link);
+        return (
+          <a
+            href={link.href}
+            aria-current={active ? 'page' : undefined}
+            class={`font-mono text-[11px] uppercase tracking-[0.1em] transition-colors duration-200 ${
+              active
+                ? 'text-white underline decoration-white underline-offset-4'
+                : 'text-muted hover:text-white'
+            }`}
+          >
+            {link.label}
+          </a>
+        );
+      })}
     </nav>
 
     <div

@@ -1,0 +1,634 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div
+  class={`gic-stage relative h-[62svh] min-h-[420px] max-h-[760px] w-full overflow-hidden rounded-2xl border border-border bg-[var(--gic-bg)] sm:h-[68svh] lg:h-[74svh] ${className}`}
+  data-gic-root
+>
+  <canvas
+    class="block h-full w-full"
+    data-gic-canvas
+    role="img"
+    aria-label="Procedural monochrome generative identity relief animation"
+  ></canvas>
+</div>
+
+<style>
+  .gic-stage {
+    --gic-bg: #000000;
+    --gic-fg-hi: #ffffff;
+    --gic-fg-mid: #9e9e9e;
+    --gic-fg-lo: #3a3a3a;
+    --gic-scanline: #ffffff;
+  }
+</style>
+
+<script>
+  type RGB = [number, number, number];
+
+  const ASCII_RAMP = ' .:-ircovxzsake08%&$BMW';
+  const RAMP_MAX = ASCII_RAMP.length - 1;
+  const CYCLE_DURATION = 10.0; // seconds (calm editorial pacing)
+  const FLICKER_INTERVAL_MS = 85;
+  const FLICKER_FRACTION = 0.15;
+
+  function clamp(value: number, min: number, max: number): number {
+    return value < min ? min : value > max ? max : value;
+  }
+
+  function smoothstep(edge0: number, edge1: number, x: number): number {
+    const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  function easeInOutCubic(t: number): number {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function parseHexRgb(raw: string, fallback: RGB): RGB {
+    const cleaned = raw.trim().replace('#', '');
+    if (cleaned.length === 3) {
+      const r = parseInt(cleaned[0] + cleaned[0], 16);
+      const g = parseInt(cleaned[1] + cleaned[1], 16);
+      const b = parseInt(cleaned[2] + cleaned[2], 16);
+      return Number.isFinite(r + g + b) ? [r, g, b] : fallback;
+    }
+    if (cleaned.length === 6) {
+      const r = parseInt(cleaned.slice(0, 2), 16);
+      const g = parseInt(cleaned.slice(2, 4), 16);
+      const b = parseInt(cleaned.slice(4, 6), 16);
+      return Number.isFinite(r + g + b) ? [r, g, b] : fallback;
+    }
+    return fallback;
+  }
+
+  function mixRgb(a: RGB, b: RGB, t: number): RGB {
+    return [
+      Math.round(a[0] + (b[0] - a[0]) * t),
+      Math.round(a[1] + (b[1] - a[1]) * t),
+      Math.round(a[2] + (b[2] - a[2]) * t),
+    ];
+  }
+
+  function sampleLuminanceColor(
+    lum: number,
+    lo: RGB,
+    mid: RGB,
+    hi: RGB
+  ): string {
+    const l = clamp(lum, 0, 1);
+    const rgb = l < 0.55 ? mixRgb(lo, mid, l / 0.55) : mixRgb(mid, hi, (l - 0.55) / 0.45);
+    return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+  }
+
+  interface FieldSample {
+    density: number;
+    maskEnv: number;
+    rim: number;
+    ax: number;
+    vy: number;
+  }
+
+  /**
+   * Procedural bilaterally symmetric mask / face relief field F(u, v, t) in [0, 1].
+   * Composed purely from smooth Gaussian and elliptical SDF primitives.
+   */
+  function evaluateField(
+    u: number,
+    v: number,
+    t: number,
+    morphAmount: number,
+    morphPhase: number
+  ): FieldSample {
+    // Subtle breathing horizontal scale drift + optional morph narrowing
+    const breathScaleX = 1.0 + 0.042 * Math.sin(t * 0.72) + morphAmount * 0.095;
+    const absU = Math.abs(u);
+
+    // Smooth low-frequency bilateral contour warp
+    const edgeWeight = Math.min(1, absU * 1.45);
+    const ax =
+      absU * breathScaleX +
+      (0.014 * Math.sin(v * 3.6 + t * 0.75 + morphPhase) +
+        0.008 * Math.cos(v * 6.5 - t * 0.48)) *
+        edgeWeight;
+    const vy = v + 0.011 * Math.cos(absU * 4.2 + t * 0.62 + morphPhase);
+
+    // Rounded oval/egg human head width profile: broad cranium -> sculpted cheekbones -> natural tapered jaw/chin
+    const yRel = (vy + 0.02) / 0.84;
+    const jawTaper = smoothstep(-0.08, 1.0, yRel) * 0.2;
+    const cheekFullness = 0.045 * Math.exp(-Math.pow((vy + 0.04) / 0.28, 2));
+    const halfWidth = Math.max(0.24, 0.585 + cheekFullness - jawTaper);
+
+    // Smooth elliptical mask envelope (broad rounded forehead & rounded chin, never pinched)
+    const xNorm = ax / halfWidth;
+    const ellipDist = Math.sqrt(xNorm * xNorm + yRel * yRel);
+    const maskEnv = 1.0 - smoothstep(0.68, 1.03, ellipDist);
+    const innerDome = Math.max(0, 1.0 - ellipDist * ellipDist);
+
+    // Base sculptural volume (convex relief dome)
+    let f = maskEnv * (0.28 + 0.34 * Math.pow(innerDome, 0.65));
+
+    // Forehead dome & brow ridge
+    const forehead = 0.26 * Math.exp(-(ax * ax) / 0.14 - Math.pow(vy + 0.42, 2) / 0.085);
+    const browRidge =
+      0.28 *
+      Math.exp(-Math.pow(ax - 0.19, 2) / 0.038 - Math.pow(vy + 0.23 + morphAmount * 0.016, 2) / 0.0075);
+
+    // Cheekbone planes (sculpted diagonal highlights)
+    const cheekX = ax - 0.275;
+    const cheekY = vy - 0.07;
+    const cheekbone = 0.32 * Math.exp(-(cheekX * cheekX) / 0.034 - (cheekY * cheekY) / 0.024);
+
+    // Chin apex & jawline contour highlight
+    const chin = 0.24 * Math.exp(-(ax * ax) / 0.026 - Math.pow(vy - 0.62, 2) / 0.022);
+    const templeShadow = -0.1 * Math.exp(-Math.pow(ax - 0.45, 2) / 0.014 - Math.pow(vy + 0.22, 2) / 0.036);
+
+    // Vertical nose bridge + soft tip + recessed nostril flares
+    const noseBridge =
+      0.38 * Math.exp(-(ax * ax) / 0.0055 - Math.pow(vy - 0.02, 2) / 0.058);
+    const noseTip = 0.26 * Math.exp(-(ax * ax) / 0.0085 - Math.pow(vy - 0.195, 2) / 0.0055);
+    const nostrilL =
+      -0.28 * Math.exp(-Math.pow(ax - 0.085, 2) / 0.003 - Math.pow(vy - 0.245, 2) / 0.0022);
+    const noseWing =
+      0.14 * Math.exp(-Math.pow(ax - 0.12, 2) / 0.0038 - Math.pow(vy - 0.215, 2) / 0.0042);
+
+    // Tilted almond bilateral eye sockets (deep carved subtraction + orbital rim light)
+    const eyeAngle = 0.12;
+    const ex = ax - 0.215;
+    const ey = vy + 0.105;
+    const erx = ex * Math.cos(eyeAngle) + ey * Math.sin(eyeAngle);
+    const ery = -ex * Math.sin(eyeAngle) + ey * Math.cos(eyeAngle);
+    const eyeSocket = -0.92 * Math.exp(-(erx * erx) / 0.0155 - (ery * ery) / 0.0058);
+    const lowerLid =
+      0.2 * Math.exp(-Math.pow(ax - 0.215, 2) / 0.019 - Math.pow(vy + 0.015, 2) / 0.0036);
+    const eyeCore = 0.09 * Math.exp(-(erx * erx) / 0.0014 - (ery * ery) / 0.0012);
+
+    // Mouth / lip relief bisected by shadow crease
+    const mouthEnvelope = Math.exp(-(ax * ax) / 0.03);
+    const upperLip = 0.16 * mouthEnvelope * Math.exp(-Math.pow(vy - 0.365, 2) / 0.0024);
+    const lipCrease = -0.52 * Math.exp(-(ax * ax) / 0.025 - Math.pow(vy - 0.41, 2) / 0.0014);
+    const lowerLip = 0.22 * mouthEnvelope * Math.exp(-Math.pow(vy - 0.458, 2) / 0.0034);
+    const philtrum = -0.1 * Math.exp(-(ax * ax) / 0.0024 - Math.pow(vy - 0.305, 2) / 0.0038);
+
+    // Illuminated topographic rim halo around silhouette boundary
+    const rim = Math.exp(-Math.pow(ellipDist - 0.94, 2) / 0.012);
+
+    f +=
+      (forehead +
+        browRidge +
+        cheekbone +
+        chin +
+        templeShadow +
+        noseBridge +
+        noseTip +
+        nostrilL +
+        noseWing +
+        eyeSocket +
+        lowerLid +
+        eyeCore +
+        upperLip +
+        lipCrease +
+        lowerLip +
+        philtrum) *
+      maskEnv;
+
+    f = f + rim * 0.24;
+
+    const outerClip = 1.0 - smoothstep(1.0, 1.12, ellipDist);
+    return {
+      density: clamp(f * outerClip, 0, 1),
+      maskEnv,
+      rim: rim * outerClip,
+      ax,
+      vy,
+    };
+  }
+
+  function initGenerativeCanvas(root: HTMLElement): () => void {
+    const canvas = root.querySelector<HTMLCanvasElement>('[data-gic-canvas]');
+    if (!canvas) return () => {};
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return () => {};
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let width = 1;
+    let height = 1;
+    let dpr = 1;
+    let cellSize = 10;
+    let cols = 1;
+    let rows = 1;
+    let cellOffsets = new Int8Array(1);
+    let strayFlags = new Float32Array(1);
+    let colorBg = '#000000';
+    let colorScanline = '#FFFFFF';
+    let rgbLo: RGB = [58, 58, 58];
+    let rgbMid: RGB = [158, 158, 158];
+    let rgbHi: RGB = [255, 255, 255];
+
+    let rafId = 0;
+    let isVisible = true;
+    let elapsed = 0;
+    let lastTs = 0;
+    let lastFlickerTs = 0;
+
+    function readThemeColors(): void {
+      const styles = getComputedStyle(root);
+      colorBg = styles.getPropertyValue('--gic-bg').trim() || '#000000';
+      colorScanline = styles.getPropertyValue('--gic-scanline').trim() || '#FFFFFF';
+      rgbHi = parseHexRgb(styles.getPropertyValue('--gic-fg-hi'), [255, 255, 255]);
+      rgbMid = parseHexRgb(styles.getPropertyValue('--gic-fg-mid'), [158, 158, 158]);
+      rgbLo = parseHexRgb(styles.getPropertyValue('--gic-fg-lo'), [58, 58, 58]);
+    }
+
+    function resize(): void {
+      const rect = root.getBoundingClientRect();
+      width = Math.max(1, Math.floor(rect.width));
+      height = Math.max(1, Math.floor(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      cellSize = clamp(Math.floor(Math.min(width, height) / 46), 8, 13);
+      cols = Math.max(1, Math.ceil(width / cellSize));
+      rows = Math.max(1, Math.ceil(height / cellSize));
+      const totalCells = cols * rows;
+      cellOffsets = new Int8Array(totalCells);
+      strayFlags = new Float32Array(totalCells);
+
+      for (let i = 0; i < totalCells; i++) {
+        cellOffsets[i] = 0;
+        strayFlags[i] = Math.random();
+      }
+
+      readThemeColors();
+
+      if (reducedMotion) {
+        renderFrame(2.4, true);
+      }
+    }
+
+    function updateFlickerBuffer(nowMs: number): void {
+      if (nowMs - lastFlickerTs < FLICKER_INTERVAL_MS) return;
+      lastFlickerTs = nowMs;
+
+      const totalCells = cols * rows;
+      const updateCount = Math.max(12, Math.floor(totalCells * FLICKER_FRACTION));
+      for (let k = 0; k < updateCount; k++) {
+        const idx = Math.floor(Math.random() * totalCells);
+        const r = Math.random();
+        cellOffsets[idx] = r < 0.25 ? -1 : r > 0.78 ? 1 : 0;
+        if (Math.random() < 0.22) {
+          strayFlags[idx] = Math.random();
+        }
+      }
+    }
+
+    function renderFrame(timeSec: number, isStaticReduced = false): void {
+      ctx.fillStyle = colorBg;
+      ctx.fillRect(0, 0, width, height);
+
+      const cx = width * 0.5;
+      const cy = height * 0.5;
+      const radius = Math.min(width, height) * 0.42;
+
+      // Determine choreography state across the 10s calm loop
+      const p = isStaticReduced ? 0.08 : (timeSec % CYCLE_DURATION) / CYCLE_DURATION;
+
+      let scanNorm: number | null = null;
+      let leftMode: 'stipple' | 'ascii' | 'none' = 'none';
+      let rightMode: 'stipple' | 'ascii' | 'none' = 'none';
+      let filamentAlpha = 1;
+      let asciiAlpha = 1;
+      let morphAmount = 0;
+      let morphPhase = 0;
+      let erosionThreshold = 0;
+      let edgeDrift = 0;
+
+      if (isStaticReduced) {
+        scanNorm = 0.5;
+        leftMode = 'stipple';
+        rightMode = 'ascii';
+        filamentAlpha = 0.96;
+        asciiAlpha = 0.96;
+      } else if (p < 0.16) {
+        // 0% -> 16%: Scan 1 Right -> Left (left: stipple/filament, right: ASCII)
+        const s = easeInOutCubic(p / 0.16);
+        scanNorm = 1.0 - s;
+        leftMode = 'stipple';
+        rightMode = 'ascii';
+        filamentAlpha = smoothstep(0.0, 0.035, p);
+        asciiAlpha = 1.0;
+      } else if (p < 0.27) {
+        // 16% -> 27%: Hold & Breathe (full ASCII)
+        leftMode = 'ascii';
+        rightMode = 'ascii';
+        asciiAlpha = 1.0;
+      } else if (p < 0.42) {
+        // 27% -> 42%: Scan 2 Left -> Right (ASCII -> symmetric filaments)
+        const s = easeInOutCubic((p - 0.27) / 0.15);
+        scanNorm = s;
+        leftMode = 'stipple';
+        rightMode = 'ascii';
+        filamentAlpha = 1.0;
+        asciiAlpha = 1.0;
+      } else if (p < 0.50) {
+        // 42% -> 50%: Fade & Silence (filaments dim cleanly to pure black)
+        const local = (p - 0.42) / 0.08;
+        leftMode = 'stipple';
+        rightMode = 'stipple';
+        filamentAlpha = 1.0 - smoothstep(0.0, 0.78, local);
+      } else if (p < 0.66) {
+        // 50% -> 66%: Scan 3 Right -> Left (phase-shifted morphed relief)
+        const s = easeInOutCubic((p - 0.50) / 0.16);
+        scanNorm = 1.0 - s;
+        leftMode = 'stipple';
+        rightMode = 'ascii';
+        morphAmount = 0.65;
+        morphPhase = 1.65;
+        filamentAlpha = smoothstep(0.50, 0.54, p);
+        asciiAlpha = 1.0;
+      } else if (p < 0.80) {
+        // 66% -> 80%: Morphing ASCII Hold (gentle narrowing + outward drift)
+        const local = (p - 0.66) / 0.14;
+        leftMode = 'ascii';
+        rightMode = 'ascii';
+        morphAmount = 0.65 + 0.35 * Math.sin(local * Math.PI);
+        morphPhase = 1.65 + local * 0.45;
+        edgeDrift = local * 0.08;
+        asciiAlpha = 1.0;
+      } else if (p < 0.95) {
+        // 80% -> 95%: Threshold Erosion Decay
+        const local = (p - 0.80) / 0.15;
+        leftMode = 'ascii';
+        rightMode = 'ascii';
+        morphAmount = 0.85;
+        morphPhase = 2.1;
+        erosionThreshold = smoothstep(0.0, 0.92, local) * 0.88;
+        edgeDrift = 0.08 + local * 0.22;
+        asciiAlpha = 1.0 - smoothstep(0.62, 1.0, local);
+      } else {
+        // 95% -> 100%: Pure black reset
+        return;
+      }
+
+      // Map scan position across the mask sweep band centered around the stage
+      const sweepPad = Math.max(24, width * 0.04);
+      const scanX =
+        scanNorm === null ? null : sweepPad + (width - sweepPad * 2) * scanNorm;
+
+      const stippleVisible =
+        filamentAlpha > 0.01 && (leftMode === 'stipple' || rightMode === 'stipple');
+      const asciiVisible =
+        asciiAlpha > 0.01 && (leftMode === 'ascii' || rightMode === 'ascii');
+
+      // Layer 1: Organic Stipple / Filament Layer
+      if (stippleVisible) {
+        const step = clamp(Math.floor(Math.min(width, height) / 96), 4, 6);
+        const halfW = Math.min(width * 0.5, radius * 1.18);
+        const halfH = Math.min(height * 0.5, radius * 1.14);
+        const xStart = Math.max(0, Math.floor(cx - halfW));
+        const xEnd = Math.min(width, Math.ceil(cx + halfW));
+        const yStart = Math.max(0, Math.floor(cy - halfH));
+        const yEnd = Math.min(height, Math.ceil(cy + halfH));
+        const eps = 0.022;
+
+        ctx.save();
+        ctx.beginPath();
+        if (scanX !== null && leftMode === 'stipple' && rightMode !== 'stipple') {
+          ctx.rect(0, 0, scanX, height);
+        } else if (scanX !== null && rightMode === 'stipple' && leftMode !== 'stipple') {
+          ctx.rect(scanX, 0, width - scanX, height);
+        } else {
+          ctx.rect(0, 0, width, height);
+        }
+        ctx.clip();
+
+        for (let y = yStart; y < yEnd; y += step) {
+          const v = (y - cy) / radius;
+          for (let x = xStart; x < xEnd; x += step) {
+            const u = (x - cx) / radius;
+            const s = evaluateField(u, v, timeSec, morphAmount, morphPhase);
+            if (s.density < 0.045 && s.rim < 0.14) continue;
+
+            // Central-difference gradient magnitude |∇F|
+            const fx = evaluateField(u + eps, v, timeSec, morphAmount, morphPhase).density;
+            const fy = evaluateField(u, v + eps, timeSec, morphAmount, morphPhase).density;
+            const grad = Math.min(1, Math.hypot(fx - s.density, fy - s.density) / eps * 0.42);
+
+            // Symmetric wave-interference topographic filament bands
+            const interference =
+              0.5 +
+              0.5 *
+                Math.sin(19.0 * s.vy + 1.35 * Math.sin(s.ax * 6.0 + timeSec * 0.65) + timeSec * 0.8) *
+                Math.cos(14.5 * s.ax - timeSec * 0.38);
+
+            const ridge = Math.pow(interference, 2.15);
+            const lum = clamp(
+              (s.density * 0.36 + grad * 0.68 + s.rim * 0.56) * (0.28 + 0.92 * ridge),
+              0,
+              1
+            );
+
+            if (lum < 0.12) continue;
+
+            // Deterministic micro jitter keeps filaments organic without 60fps buzz
+            const hash = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+            const jitter = hash - Math.floor(hash);
+            if (jitter > lum * 1.18) continue;
+
+            const dotSize = lum > 0.72 ? 1.55 : lum > 0.44 ? 1.25 : 1.0;
+            ctx.globalAlpha = clamp(lum * filamentAlpha, 0, 1);
+            ctx.fillStyle = sampleLuminanceColor(lum, rgbLo, rgbMid, rgbHi);
+            ctx.fillRect(
+              x + (jitter - 0.5) * 1.6,
+              y + (Math.cos(x * 0.08 + y * 0.05) * 0.8),
+              dotSize,
+              dotSize
+            );
+          }
+        }
+        ctx.restore();
+      }
+
+      // Layer 2: Monospace ASCII Matrix Layer
+      if (asciiVisible) {
+        const fontStack = `${cellSize}px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`;
+        ctx.save();
+        ctx.beginPath();
+        if (scanX !== null && rightMode === 'ascii' && leftMode !== 'ascii') {
+          ctx.rect(scanX, 0, width - scanX, height);
+        } else if (scanX !== null && leftMode === 'ascii' && rightMode !== 'ascii') {
+          ctx.rect(0, 0, scanX, height);
+        } else {
+          ctx.rect(0, 0, width, height);
+        }
+        ctx.clip();
+
+        ctx.font = fontStack;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const gridOffsetX = (width - cols * cellSize) * 0.5;
+        const gridOffsetY = (height - rows * cellSize) * 0.5;
+        const startCol = Math.max(0, Math.floor((cx - radius * (1.28 + edgeDrift) - gridOffsetX) / cellSize));
+        const endCol = Math.min(cols - 1, Math.ceil((cx + radius * (1.28 + edgeDrift) - gridOffsetX) / cellSize));
+        const startRow = Math.max(0, Math.floor((cy - radius * 1.18 - gridOffsetY) / cellSize));
+        const endRow = Math.min(rows - 1, Math.ceil((cy + radius * 1.18 - gridOffsetY) / cellSize));
+
+        for (let r = startRow; r <= endRow; r++) {
+          const py = gridOffsetY + r * cellSize + cellSize * 0.5;
+          const v = (py - cy) / radius;
+
+          for (let c = startCol; c <= endCol; c++) {
+            const px = gridOffsetX + c * cellSize + cellSize * 0.5;
+            const u = (px - cx) / radius;
+            const cellIdx = r * cols + c;
+            const s = evaluateField(u, v, timeSec, morphAmount, morphPhase);
+
+            let density = s.density;
+            const strayRand = strayFlags[cellIdx];
+
+            // Sparse low-probability stray glyphs slightly outside the contour boundary
+            const inHalo = s.maskEnv > 0.008 && s.maskEnv < 0.2 && Math.abs(v) < 0.92;
+            if (density < 0.06) {
+              if (inHalo && strayRand > 0.955 - edgeDrift * 0.08) {
+                density = 0.09 + (strayRand - 0.9) * 1.6;
+              } else {
+                continue;
+              }
+            }
+
+            // Threshold erosion decay (80% -> 95%)
+            if (erosionThreshold > 0) {
+              const cellNoise = (strayRand - 0.5) * 0.18;
+              if (density + cellNoise < erosionThreshold) {
+                continue;
+              }
+              density = clamp((density - erosionThreshold * 0.72) / (1 - erosionThreshold * 0.45), 0, 1);
+            }
+
+            const baseIdx = Math.round(density * RAMP_MAX);
+            const charIdx = clamp(baseIdx + cellOffsets[cellIdx], 1, RAMP_MAX);
+            const ch = ASCII_RAMP[charIdx];
+            if (!ch || ch === ' ') continue;
+
+            const lum = clamp(0.16 + density * 0.92 + s.rim * 0.14, 0, 1);
+            ctx.globalAlpha = clamp(asciiAlpha * (0.28 + lum * 0.72), 0, 1);
+            ctx.fillStyle = sampleLuminanceColor(lum, rgbLo, rgbMid, rgbHi);
+            const driftX =
+              edgeDrift > 0 && s.maskEnv < 0.35
+                ? Math.sign(u) * edgeDrift * cellSize * 1.4 * strayRand
+                : 0;
+            ctx.fillText(ch, px + driftX, py);
+          }
+        }
+        ctx.restore();
+      }
+
+      // Crisp 1px vertical white hairline scanner
+      if (scanX !== null) {
+        const sx = Math.round(scanX) + 0.5;
+        ctx.save();
+        ctx.globalAlpha = 0.92;
+        ctx.strokeStyle = colorScanline;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(sx, 0);
+        ctx.lineTo(sx, height);
+        ctx.stroke();
+
+        // Subtle local sheen right along the scanner line
+        ctx.globalAlpha = 0.14;
+        const grad = ctx.createLinearGradient(sx - 18, 0, sx + 18, 0);
+        grad.addColorStop(0, 'rgba(255,255,255,0)');
+        grad.addColorStop(0.5, 'rgba(255,255,255,1)');
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(sx - 18, 0, 36, height);
+        ctx.restore();
+      }
+    }
+
+    function tick(nowMs: number): void {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
+      if (lastTs === 0) lastTs = nowMs;
+      const dt = Math.min(0.05, Math.max(0, (nowMs - lastTs) / 1000));
+      lastTs = nowMs;
+      elapsed += dt;
+
+      updateFlickerBuffer(nowMs);
+      renderFrame(elapsed, false);
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function start(): void {
+      if (reducedMotion || rafId !== 0 || !isVisible) return;
+      lastTs = 0;
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function stop(): void {
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    resize();
+
+    const resizeObserver = new ResizeObserver(() => {
+      resize();
+      if (!reducedMotion && isVisible) {
+        renderFrame(elapsed, false);
+      }
+    });
+    resizeObserver.observe(root);
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        isVisible = entry.isIntersecting;
+        if (isVisible) {
+          start();
+        } else {
+          stop();
+        }
+      },
+      { threshold: 0.01 }
+    );
+    intersectionObserver.observe(root);
+
+    if (!reducedMotion) {
+      start();
+    }
+
+    return () => {
+      stop();
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+    };
+  }
+
+  const cleanups: Array<() => void> = [];
+  document.querySelectorAll<HTMLElement>('[data-gic-root]').forEach((root) => {
+    cleanups.push(initGenerativeCanvas(root));
+  });
+
+  window.addEventListener('pagehide', () => {
+    cleanups.forEach((fn) => fn());
+  });
+</script>

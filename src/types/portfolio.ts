@@ -1,19 +1,22 @@
 export interface BrandSocials {
   instagram: string;
-  instagramPersonal: string;
+  instagramHandle: string;
   facebook: string;
-  youtube: string;
-  socialPortal: string;
+  facebookLabel: string;
+  studioInstagram: string;
 }
 
 export interface Brand {
   name: string;
   fullName: string;
   location: string;
+  origin: string;
   role: string;
   years: string;
   email: string;
+  phone: string;
   portrait: string;
+  languages: string[];
   socials: BrandSocials;
 }
 
@@ -55,6 +58,13 @@ export interface PracticeItem {
   location: string;
 }
 
+export interface ArchiveCredit {
+  year: string;
+  title: string;
+  role: string;
+  venue: string;
+}
+
 export interface AwardItem {
   year: string;
   title: string;
@@ -80,6 +90,7 @@ export interface PortfolioData {
   education: EducationItem[];
   projects: ProjectItem[];
   practice: PracticeItem[];
+  selectedArchive: ArchiveCredit[];
   awards: AwardItem[];
   exhibitions: ExhibitionItem[];
 }

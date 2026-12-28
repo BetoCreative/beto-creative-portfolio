@@ -5,7 +5,7 @@ interface Props {
   size?: 'hero' | 'section';
 }
 
-const { text, repeat = 6, size = 'section' } = Astro.props;
+const { text, repeat = 8, size = 'section' } = Astro.props;
 const items = Array.from({ length: repeat }, () => text);
 
 const textClass =
@@ -20,14 +20,12 @@ const textClass =
 >
   <div class="marquee-track" data-marquee-track>
     {[0, 1].map((dup) => (
-      <div class="flex shrink-0 items-center" aria-hidden={dup === 1 ? 'true' : undefined}>
+      <div
+        class="flex shrink-0 items-center gap-16 pr-16 sm:gap-24 sm:pr-24"
+        aria-hidden={dup === 1 ? 'true' : undefined}
+      >
         {items.map((item) => (
-          <span class={`${textClass} whitespace-nowrap pr-10 text-white sm:pr-16`}>
-            {item}
-            <span class="ml-10 inline-block align-middle text-[0.35em] text-subtle sm:ml-16">
-              —
-            </span>
-          </span>
+          <span class={`${textClass} whitespace-nowrap text-white`}>{item}</span>
         ))}
       </div>
     ))}

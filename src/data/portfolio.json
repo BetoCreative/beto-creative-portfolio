@@ -1,23 +1,26 @@
 {
   "brand": {
     "name": "Beto.Creative",
-    "fullName": "Rusu Robert-Emanuel",
+    "fullName": "Robert-Emanuel Rusu",
     "location": "Iași, Romania",
-    "role": "Interdisciplinary Artist",
+    "origin": "Suceava, Romania",
+    "role": "Interdisciplinary Visual Artist",
     "years": "2025 — 26",
-    "email": "TODO_email@domain.ro",
-    "portrait": "/assets/portrait/beto-portrait.svg",
+    "email": "betocreative0@gmail.com",
+    "phone": "+40 743 560 196",
+    "portrait": "/assets/portrait/portret-beto.jpg",
+    "languages": ["Romanian (Native)", "English (Advanced)"],
     "socials": {
-      "instagram": "https://www.instagram.com/amplified.mind.flow/",
-      "instagramPersonal": "TODO_personal_instagram_url",
-      "facebook": "TODO_facebook_url",
-      "youtube": "TODO_youtube_url",
-      "socialPortal": "TODO_portal_url"
+      "instagram": "https://www.instagram.com/beto.creative/",
+      "instagramHandle": "@beto.creative",
+      "facebook": "https://www.facebook.com/robert.rusu.779857/",
+      "facebookLabel": "Rusu Robert",
+      "studioInstagram": "https://www.instagram.com/amplified.mind.flow/"
     }
   },
-  "shortBio": "Conceptual and interdisciplinary visual artist working across new media installations, computer-generated imagery, architectural video mapping, and experimental audiovisual systems.",
-  "foreword": "My practice bridges conceptual research and real-time technical execution—translating raw data, spatial architecture, and human perception into interactive audiovisual systems, installations, and visual identities with real conceptual weight.",
-  "footerBio": "Independent conceptual and interdisciplinary artist based in Iași. Exploring video installations, generative visuals, architectural mapping, and sound-driven environments through Amplified Mind Flow and Inițiativa CADRU.",
+  "shortBio": "Robert-Emanuel Rusu (Beto) is an interdisciplinary visual artist and new media designer whose practice sits at the intersection of art, research, and emerging technologies. Working across interactive installations, computer-generated imagery, sound design, architectural video mapping, and multimedia programming, he explores how algorithmic systems reshape human identity, perception, and reality.",
+  "foreword": "My practice bridges conceptual research and real-time technical execution—translating raw data, spatial architecture, and human perception into interactive audiovisual systems, stage video design, installations, and visual identities with real conceptual weight.",
+  "footerBio": "Independent conceptual and interdisciplinary visual artist based in Iași (origin: Suceava, Romania). Exploring interactive installations, generative visuals, architectural video mapping, sound design, and stage visuals through Amplified Mind Flow and Inițiativa CADRU.",
   "mediaSlots": {
     "foreword": { "poster": "/assets/motion/foreword-slot.svg", "video": "" },
     "craft": [
@@ -27,14 +30,19 @@
   },
   "education": [
     {
-      "period": "25 — present",
-      "role": "Master's Student",
-      "description": "Photography and Video Art, Faculty of Visual Arts and Design, National University of Arts „George Enescu” (UNAGE), Iași."
+      "period": "2025 — 2027",
+      "role": "Master's in Photography and Video Art",
+      "description": "Faculty of Visual Arts and Design, National University of Arts „George Enescu” (UNAGE), Iași."
     },
     {
-      "period": "23 — 25",
-      "role": "Bachelor's Graduate",
-      "description": "Photography, Video and Computerized Image Processing, Faculty of Visual Arts and Design, National University of Arts „George Enescu” (UNAGE), Iași."
+      "period": "2022 — 2025",
+      "role": "Bachelor's in Photography, Videography and Computerized Image Processing",
+      "description": "Faculty of Visual Arts and Design, National University of Arts „George Enescu” (UNAGE), Iași."
+    },
+    {
+      "period": "2017 — 2021",
+      "role": "High School (Philology)",
+      "description": "Liceul cu Program Sportiv, Suceava."
     }
   ],
   "projects": [
@@ -44,22 +52,42 @@
       "title": "Identități Fragmentate",
       "category": "Interactive Video Installation",
       "year": "2025 — 2026",
-      "summary": "Bachelor's thesis and interactive video installation exploring fragmented perception and digital identity, exhibited in Ludic Manifest / New Media District '26 (Iași & Bucharest).",
+      "summary": "Bachelor's thesis and interactive mirror/camera-feedback installation placing the viewer between a physical reflection and a real-time algorithmic double. Awarded The Creative Scholarship at New Media District '26 (Ludic Manifest, Romanian Creative Week, Iași & Bucharest).",
       "coverA": "/assets/projects/identitati-fragmentate-a.svg",
       "coverB": "/assets/projects/identitati-fragmentate-b.svg"
     },
     {
       "index": "02",
+      "slug": "feel-the-void",
+      "title": "Feel the Void",
+      "category": "Interactive Installation",
+      "year": "2025",
+      "summary": "Interactive video installation examining digital absence and spatial perception. Recipient of The Creative Scholarship at New Media District '25, Romanian Creative Week, Iași, and presented in Video .5 and Reactiv 1.0 (Galeria Aparte, UNAGE).",
+      "coverA": "/assets/projects/feel-the-void-a.svg",
+      "coverB": "/assets/projects/feel-the-void-b.svg"
+    },
+    {
+      "index": "03",
       "slug": "surogat",
       "title": "Surogat",
       "category": "Interactive Installation",
       "year": "2026",
-      "summary": "Interactive video installation presented within the Between Gaps exhibition at Zilele Nordului, Dărăbani.",
+      "summary": "Interactive video installation presented within the Between Gaps group exhibition (Nord-Est-Etica) at Zilele Nordului, Dărăbani.",
       "coverA": "/assets/projects/surogat-a.svg",
       "coverB": "/assets/projects/surogat-b.svg"
     },
     {
-      "index": "03",
+      "index": "04",
+      "slug": "ziua-in-care-ai-voie-sa-visezi",
+      "title": "Ziua în care ai voie să visezi",
+      "category": "Architectural Video Mapping",
+      "year": "2026",
+      "summary": "9-minute closing architectural video mapping show directed and produced with Amplified Mind Flow and Inițiativa CADRU for Zilele Nordului, Dărăbani.",
+      "coverA": "/assets/projects/ziua-in-care-ai-voie-sa-visezi-a.svg",
+      "coverB": "/assets/projects/ziua-in-care-ai-voie-sa-visezi-b.svg"
+    },
+    {
+      "index": "05",
       "slug": "common-borders",
       "title": "Common Borders",
       "category": "Architectural Video Mapping",
@@ -69,7 +97,17 @@
       "coverB": "/assets/projects/common-borders-b.svg"
     },
     {
-      "index": "04",
+      "index": "06",
+      "slug": "ce-facem-cu-ce-am-mostenit",
+      "title": "Ce facem cu ce am moștenit?",
+      "category": "Architectural Video Mapping",
+      "year": "2025",
+      "summary": "Closing architectural video mapping show produced with Amplified Mind Flow on Casa de Cultură „Theodor Balș” for Zilele Nordului, Dărăbani.",
+      "coverA": "/assets/projects/ce-facem-cu-ce-am-mostenit-a.svg",
+      "coverB": "/assets/projects/ce-facem-cu-ce-am-mostenit-b.svg"
+    },
+    {
+      "index": "07",
       "slug": "aural",
       "title": "Aural",
       "category": "Interactive Installation",
@@ -79,47 +117,78 @@
       "coverB": "/assets/projects/aural-b.svg"
     },
     {
-      "index": "05",
-      "slug": "ziua-in-care-ai-voie-sa-visezi",
-      "title": "Ziua în care ai voie să visezi",
-      "category": "Video Mapping Show",
-      "year": "2026",
-      "summary": "9-minute closing architectural video mapping show produced with Amplified Mind Flow and Inițiativa CADRU for Zilele Nordului, Dărăbani.",
-      "coverA": "/assets/projects/ziua-in-care-ai-voie-sa-visezi-a.svg",
-      "coverB": "/assets/projects/ziua-in-care-ai-voie-sa-visezi-b.svg"
-    },
-    {
-      "index": "06",
+      "index": "08",
       "slug": "libera",
       "title": "LIBERĂ",
-      "category": "Stage Video Design",
-      "year": "2026",
-      "summary": "Video design for the independent choreographic performance directed by Ianoș Petrașcu at Teatrul MADE, Chișinău.",
+      "category": "Assistant Video Design",
+      "year": "Sep 2026",
+      "summary": "Assistant video design for the independent choreographic performance directed by Ianoș Petrașcu at Teatrul MADE, Chișinău.",
       "coverA": "/assets/projects/libera-a.svg",
       "coverB": "/assets/projects/libera-b.svg"
     },
     {
-      "index": "07",
+      "index": "09",
       "slug": "echo-child",
-      "title": "Echo Child",
+      "title": "Echo. Child",
       "category": "Conceptual Artist Book",
-      "year": "2026",
-      "summary": "Conceptual publication featuring a dialogue with a locally trained LLM persona built from personal childhood archives.",
+      "year": "2025",
+      "summary": "Hybrid conceptual artist book combining personal childhood archives with a locally trained LLM persona to construct a fictional dialogue with the artist's younger self.",
       "coverA": "/assets/projects/echo-child-a.svg",
       "coverB": "/assets/projects/echo-child-b.svg"
     }
   ],
   "practice": [
-    { "org": "Amplified Mind Flow (AMF)", "period": "Founder & Creative Director", "role": "Architectural Video Mapping & Audiovisual Studio", "location": "Iași" },
-    { "org": "Inițiativa CADRU", "period": "Co-Founder", "role": "New Media Art & Creative Tech NGO", "location": "Iași" },
-    { "org": "Independent Artist & Video Designer", "period": "Ongoing", "role": "Theater Visuals, VJ, Sound & Interactive Systems", "location": "RO / EU" },
-    { "org": "Spark AR Development", "period": "Archive", "role": "AR Filters (~30M reach across IG/FB)", "location": "Remote" }
+    {
+      "org": "Amplified Mind Flow (AMF)",
+      "period": "Founder & Creative Director",
+      "role": "Architectural Video Mapping & Production Studio",
+      "location": "Iași"
+    },
+    {
+      "org": "Inițiativa CADRU",
+      "period": "Co-Founder",
+      "role": "New Media Art, Exhibitions & Digital Education NGO",
+      "location": "Iași"
+    },
+    {
+      "org": "Independent Artist & Video Designer",
+      "period": "Ongoing",
+      "role": "Stage Video Design, Sound Design, 3D & Interactive Systems",
+      "location": "RO / EU"
+    },
+    {
+      "org": "Meta Spark AR Developer",
+      "period": "2018 — 2024",
+      "role": "AR Filters & Interactive Lenses (29M+ users)",
+      "location": "Global"
+    }
+  ],
+  "selectedArchive": [
+    { "year": "2026", "title": "Rhapsody in Green & Trick or Trill", "role": "Visuals & Operator", "venue": "Classix / CLASSIXLAB, Bucharest & Iași" },
+    { "year": "2026", "title": "DIGITAL RESTART", "role": "Organizer & Visual Identity", "venue": "Zbor Hub Iași" },
+    { "year": "2026", "title": "NO ION", "role": "Performance & Live Camera Operator", "venue": "Ansamblul Artistic Profesionist „Constantin Arvinte”, Iași" },
+    { "year": "2026", "title": "The Addams Family young@part", "role": "Video Design", "venue": "Faculty of Arts, „Dunărea de Jos” University, Galați" },
+    { "year": "2025 — 2026", "title": "#BEREAL", "role": "Video Design", "venue": "Sala CAVAS, Sibiu (DATfestX 2025 & FITS 2026)" },
+    { "year": "2025", "title": "Anatomia unei femei", "role": "Sound Design", "venue": "FNST2, Iași" },
+    { "year": "2025", "title": "Pescărușul", "role": "Video Design", "venue": "Dir. Emilian Costin, Iași" },
+    { "year": "2025", "title": "Corrupted Life", "role": "Data Aesthetics Video Montage", "venue": "Independent Research Work" },
+    { "year": "2024", "title": "No Human Flesh", "role": "3D Study", "venue": "Independent Posthumanism Research" }
   ],
   "awards": [
     {
-      "year": "TODO_2025_or_2026",
+      "year": "2026",
       "title": "The Creative Scholarship",
-      "description": "Recognized for interdisciplinary practice and interactive installation work presented at Romanian Creative Week."
+      "description": "New Media District '26 (Identități Fragmentate), Romanian Creative Week, Iași."
+    },
+    {
+      "year": "2025",
+      "title": "The Creative Scholarship",
+      "description": "New Media District '25 (Feel the Void), Romanian Creative Week, Iași."
+    },
+    {
+      "year": "2018 — 2024",
+      "title": "Global Trendsetter Award by Meta",
+      "description": "Meta Spark AR Developer — interactive AR filters reaching 29M+ users globally."
     }
   ],
   "exhibitions": [
@@ -128,7 +197,7 @@
       "title": "Ludic Manifest — New Media District '26",
       "date": "May & Oct 2026",
       "tag": "Exhibition",
-      "excerpt": "Interactive installation showcase during Romanian Creative Week in Iași and Palatul Regal, Bucharest.",
+      "excerpt": "Interactive installation showcase during Romanian Creative Week in Iași (Parcul Copou) and New Media District One Night Only in Bucharest.",
       "coverA": "/assets/exhibitions/new-media-district-2026-a.svg",
       "coverB": "/assets/exhibitions/new-media-district-2026-b.svg"
     },
@@ -137,7 +206,7 @@
       "title": "Volumens Festival — 11th Edition",
       "date": "Oct 2026",
       "tag": "Erasmus+ Traineeship",
-      "excerpt": "Research and audiovisual documentation across contemporary venues in Valencia, Spain.",
+      "excerpt": "Artistic mobility and audiovisual documentation with the Inițiativa CADRU team in Valencia, Spain.",
       "coverA": "/assets/exhibitions/volumens-valencia-2026-a.svg",
       "coverB": "/assets/exhibitions/volumens-valencia-2026-b.svg"
     },
@@ -155,7 +224,7 @@
       "title": "FITS Sibiu — Cântăreața Cheală",
       "date": "Jun 2026",
       "tag": "Festival",
-      "excerpt": "Technical video mapping support and live staging at Sala CAVAS, Festivalul Internațional de Teatru Sibiu.",
+      "excerpt": "Technical video mapping support and invited participation at Sala CAVAS, Festivalul Internațional de Teatru Sibiu.",
       "coverA": "/assets/exhibitions/fits-sibiu-2026-a.svg",
       "coverB": "/assets/exhibitions/fits-sibiu-2026-b.svg"
     }
