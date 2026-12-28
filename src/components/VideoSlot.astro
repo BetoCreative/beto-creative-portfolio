@@ -1,0 +1,41 @@
+---
+import { withBase } from '../utils/url';
+
+interface Props {
+  poster: string;
+  video?: string;
+  label?: string;
+  aspectClass?: string;
+}
+
+const { poster, video = '', label = 'Motion reel preview', aspectClass = 'aspect-video' } = Astro.props;
+
+const isVideoConfigured = /\.(mp4|webm)$/i.test(video.trim());
+const videoType = video.trim().toLowerCase().endsWith('.webm') ? 'video/webm' : 'video/mp4';
+---
+
+<div
+  class={`relative ${aspectClass} overflow-hidden rounded-xl border border-border bg-surface`}
+>
+  {isVideoConfigured ? (
+    <video
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="metadata"
+      poster={withBase(poster)}
+      aria-label={label}
+      class="h-full w-full object-cover"
+    >
+      <source src={withBase(video)} type={videoType} />
+    </video>
+  ) : (
+    <img
+      src={withBase(poster)}
+      alt={label}
+      loading="lazy"
+      class="h-full w-full object-cover"
+    />
+  )}
+</div>

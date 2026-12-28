@@ -1,0 +1,20 @@
+---
+interface Props {
+  left: string;
+  center: string;
+  right?: string;
+}
+
+const { left, center, right = 'BETO.CREATIVE' } = Astro.props;
+---
+
+<div class="pb-8 sm:pb-12">
+  <div class="h-px w-full bg-border" data-reveal="line"></div>
+  <div
+    class="grid grid-cols-3 items-center pt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:text-[11px]"
+  >
+    <span class="truncate text-left">{left}</span>
+    <span class="truncate text-center">{center}</span>
+    <span class="truncate text-right">{right}</span>
+  </div>
+</div>

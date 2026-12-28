@@ -1,0 +1,163 @@
+{
+  "brand": {
+    "name": "Beto.Creative",
+    "fullName": "Rusu Robert-Emanuel",
+    "location": "Iași, Romania",
+    "role": "Interdisciplinary Artist",
+    "years": "2025 — 26",
+    "email": "TODO_email@domain.ro",
+    "portrait": "/assets/portrait/beto-portrait.svg",
+    "socials": {
+      "instagram": "https://www.instagram.com/amplified.mind.flow/",
+      "instagramPersonal": "TODO_personal_instagram_url",
+      "facebook": "TODO_facebook_url",
+      "youtube": "TODO_youtube_url",
+      "socialPortal": "TODO_portal_url"
+    }
+  },
+  "shortBio": "Conceptual and interdisciplinary visual artist working across new media installations, computer-generated imagery, architectural video mapping, and experimental audiovisual systems.",
+  "foreword": "My practice bridges conceptual research and real-time technical execution—translating raw data, spatial architecture, and human perception into interactive audiovisual systems, installations, and visual identities with real conceptual weight.",
+  "footerBio": "Independent conceptual and interdisciplinary artist based in Iași. Exploring video installations, generative visuals, architectural mapping, and sound-driven environments through Amplified Mind Flow and Inițiativa CADRU.",
+  "mediaSlots": {
+    "foreword": { "poster": "/assets/motion/foreword-slot.svg", "video": "" },
+    "craft": [
+      { "poster": "/assets/motion/craft-slot-1.svg", "video": "", "label": "Craft Reel 01" },
+      { "poster": "/assets/motion/craft-slot-2.svg", "video": "", "label": "Craft Reel 02" }
+    ]
+  },
+  "education": [
+    {
+      "period": "25 — present",
+      "role": "Master's Student",
+      "description": "Photography and Video Art, Faculty of Visual Arts and Design, National University of Arts „George Enescu” (UNAGE), Iași."
+    },
+    {
+      "period": "23 — 25",
+      "role": "Bachelor's Graduate",
+      "description": "Photography, Video and Computerized Image Processing, Faculty of Visual Arts and Design, National University of Arts „George Enescu” (UNAGE), Iași."
+    }
+  ],
+  "projects": [
+    {
+      "index": "01",
+      "slug": "identitati-fragmentate",
+      "title": "Identități Fragmentate",
+      "category": "Interactive Video Installation",
+      "year": "2025 — 2026",
+      "summary": "Bachelor's thesis and interactive video installation exploring fragmented perception and digital identity, exhibited in Ludic Manifest / New Media District '26 (Iași & Bucharest).",
+      "coverA": "/assets/projects/identitati-fragmentate-a.svg",
+      "coverB": "/assets/projects/identitati-fragmentate-b.svg"
+    },
+    {
+      "index": "02",
+      "slug": "surogat",
+      "title": "Surogat",
+      "category": "Interactive Installation",
+      "year": "2026",
+      "summary": "Interactive video installation presented within the Between Gaps exhibition at Zilele Nordului, Dărăbani.",
+      "coverA": "/assets/projects/surogat-a.svg",
+      "coverB": "/assets/projects/surogat-b.svg"
+    },
+    {
+      "index": "03",
+      "slug": "common-borders",
+      "title": "Common Borders",
+      "category": "Architectural Video Mapping",
+      "year": "2026",
+      "summary": "Architectural projection mapping show directed and produced with Amplified Mind Flow on Casa „Văsescu”, Botoșani.",
+      "coverA": "/assets/projects/common-borders-a.svg",
+      "coverB": "/assets/projects/common-borders-b.svg"
+    },
+    {
+      "index": "04",
+      "slug": "aural",
+      "title": "Aural",
+      "category": "Interactive Installation",
+      "year": "2024 — 2025",
+      "summary": "Collaborative interactive installation (with Andrei Popovici) exhibited at Romanian Creative Week, Muzeul „Vasile Pogor”, Și Festival, and DATfestX Sibiu.",
+      "coverA": "/assets/projects/aural-a.svg",
+      "coverB": "/assets/projects/aural-b.svg"
+    },
+    {
+      "index": "05",
+      "slug": "ziua-in-care-ai-voie-sa-visezi",
+      "title": "Ziua în care ai voie să visezi",
+      "category": "Video Mapping Show",
+      "year": "2026",
+      "summary": "9-minute closing architectural video mapping show produced with Amplified Mind Flow and Inițiativa CADRU for Zilele Nordului, Dărăbani.",
+      "coverA": "/assets/projects/ziua-in-care-ai-voie-sa-visezi-a.svg",
+      "coverB": "/assets/projects/ziua-in-care-ai-voie-sa-visezi-b.svg"
+    },
+    {
+      "index": "06",
+      "slug": "libera",
+      "title": "LIBERĂ",
+      "category": "Stage Video Design",
+      "year": "2026",
+      "summary": "Video design for the independent choreographic performance directed by Ianoș Petrașcu at Teatrul MADE, Chișinău.",
+      "coverA": "/assets/projects/libera-a.svg",
+      "coverB": "/assets/projects/libera-b.svg"
+    },
+    {
+      "index": "07",
+      "slug": "echo-child",
+      "title": "Echo Child",
+      "category": "Conceptual Artist Book",
+      "year": "2026",
+      "summary": "Conceptual publication featuring a dialogue with a locally trained LLM persona built from personal childhood archives.",
+      "coverA": "/assets/projects/echo-child-a.svg",
+      "coverB": "/assets/projects/echo-child-b.svg"
+    }
+  ],
+  "practice": [
+    { "org": "Amplified Mind Flow (AMF)", "period": "Founder & Creative Director", "role": "Architectural Video Mapping & Audiovisual Studio", "location": "Iași" },
+    { "org": "Inițiativa CADRU", "period": "Co-Founder", "role": "New Media Art & Creative Tech NGO", "location": "Iași" },
+    { "org": "Independent Artist & Video Designer", "period": "Ongoing", "role": "Theater Visuals, VJ, Sound & Interactive Systems", "location": "RO / EU" },
+    { "org": "Spark AR Development", "period": "Archive", "role": "AR Filters (~30M reach across IG/FB)", "location": "Remote" }
+  ],
+  "awards": [
+    {
+      "year": "TODO_2025_or_2026",
+      "title": "The Creative Scholarship",
+      "description": "Recognized for interdisciplinary practice and interactive installation work presented at Romanian Creative Week."
+    }
+  ],
+  "exhibitions": [
+    {
+      "slug": "new-media-district-2026",
+      "title": "Ludic Manifest — New Media District '26",
+      "date": "May & Oct 2026",
+      "tag": "Exhibition",
+      "excerpt": "Interactive installation showcase during Romanian Creative Week in Iași and Palatul Regal, Bucharest.",
+      "coverA": "/assets/exhibitions/new-media-district-2026-a.svg",
+      "coverB": "/assets/exhibitions/new-media-district-2026-b.svg"
+    },
+    {
+      "slug": "volumens-valencia-2026",
+      "title": "Volumens Festival — 11th Edition",
+      "date": "Oct 2026",
+      "tag": "Erasmus+ Traineeship",
+      "excerpt": "Research and audiovisual documentation across contemporary venues in Valencia, Spain.",
+      "coverA": "/assets/exhibitions/volumens-valencia-2026-a.svg",
+      "coverB": "/assets/exhibitions/volumens-valencia-2026-b.svg"
+    },
+    {
+      "slug": "ars-electronica-2026",
+      "title": "Ars Electronica Festival",
+      "date": "Sep 2026",
+      "tag": "Invited Artist",
+      "excerpt": "Participation with the Inițiativa CADRU team through an Erasmus mobility program in Linz, Austria.",
+      "coverA": "/assets/exhibitions/ars-electronica-2026-a.svg",
+      "coverB": "/assets/exhibitions/ars-electronica-2026-b.svg"
+    },
+    {
+      "slug": "fits-sibiu-2026",
+      "title": "FITS Sibiu — Cântăreața Cheală",
+      "date": "Jun 2026",
+      "tag": "Festival",
+      "excerpt": "Technical video mapping support and live staging at Sala CAVAS, Festivalul Internațional de Teatru Sibiu.",
+      "coverA": "/assets/exhibitions/fits-sibiu-2026-a.svg",
+      "coverB": "/assets/exhibitions/fits-sibiu-2026-b.svg"
+    }
+  ]
+}

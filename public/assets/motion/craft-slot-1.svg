@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="MOTION-02">
+  <rect width="1600" height="900" fill="#F4F4F4" />
+  
+  
+  <g stroke="#0B0B0B" stroke-width="2" fill="none">
+    <rect x="80" y="90" width="1440" height="720" stroke="#D4D4D4" />
+    <ellipse cx="800" cy="450" rx="520" ry="200" />
+    <ellipse cx="800" cy="450" rx="400" ry="150" transform="rotate(14 800 450)" />
+    <ellipse cx="800" cy="450" rx="280" ry="100" transform="rotate(-14 800 450)" />
+  </g>
+  <circle cx="800" cy="450" r="64" fill="#0B0B0B" />
+  <polygon points="786,426 786,474 826,450" fill="#F4F4F4" />
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" letter-spacing="0.16em" fill="#737373" text-anchor="end">
+    <text x="1500" y="130">16:9 CRAFT 01</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="20" letter-spacing="0.14em" fill="#737373">
+    <text x="28" y="872">MOTION-02</text>
+  </g>
+</svg>

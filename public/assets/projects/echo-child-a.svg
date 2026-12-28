@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="P07-A">
+  <rect width="1200" height="900" fill="#F4F4F4" />
+  <g stroke="#D4D4D4" stroke-width="1">
+    <line x1="28" y1="28" x2="1172" y2="28" />
+    <line x1="588" y1="450" x2="612" y2="450" />
+    <line x1="600" y1="438" x2="600" y2="462" />
+  </g>
+  
+  <g>
+    <rect x="280" y="220" width="640" height="120" rx="60" fill="#0B0B0B" />
+    <rect x="280" y="390" width="640" height="120" rx="60" fill="none" stroke="#0B0B0B" stroke-width="2.5" />
+    <rect x="280" y="560" width="420" height="120" rx="60" fill="#0B0B0B" />
+    <circle cx="860" cy="620" r="60" fill="none" stroke="#0B0B0B" stroke-width="2.5" />
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" letter-spacing="0.14em" fill="#737373">
+    <text x="28" y="872">P07-A</text>
+  </g>
+</svg>

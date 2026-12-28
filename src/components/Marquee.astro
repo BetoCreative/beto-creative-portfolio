@@ -1,0 +1,35 @@
+---
+interface Props {
+  text: string;
+  repeat?: number;
+  size?: 'hero' | 'section';
+}
+
+const { text, repeat = 6, size = 'section' } = Astro.props;
+const items = Array.from({ length: repeat }, () => text);
+
+const textClass =
+  size === 'hero'
+    ? 'text-[clamp(3.2rem,11vw,9.5rem)] font-semibold tracking-[-0.045em] leading-[0.95]'
+    : 'text-[clamp(2.8rem,9vw,7.5rem)] font-semibold tracking-[-0.04em] leading-[0.95]';
+---
+
+<div
+  class="marquee-container relative w-full overflow-hidden border-y border-border py-5 sm:py-7"
+  data-marquee
+>
+  <div class="marquee-track" data-marquee-track>
+    {[0, 1].map((dup) => (
+      <div class="flex shrink-0 items-center" aria-hidden={dup === 1 ? 'true' : undefined}>
+        {items.map((item) => (
+          <span class={`${textClass} whitespace-nowrap pr-10 text-white sm:pr-16`}>
+            {item}
+            <span class="ml-10 inline-block align-middle text-[0.35em] text-subtle sm:ml-16">
+              —
+            </span>
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

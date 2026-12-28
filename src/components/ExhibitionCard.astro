@@ -1,0 +1,65 @@
+---
+import type { ExhibitionItem } from '../types/portfolio';
+import { withBase } from '../utils/url';
+
+interface Props {
+  exhibition: ExhibitionItem;
+  indexLabel: string;
+}
+
+const { exhibition, indexLabel } = Astro.props;
+---
+
+<a
+  href={withBase(`/exhibition/${exhibition.slug}`)}
+  class="group grid grid-cols-1 gap-6 border-b border-border py-10 lg:grid-cols-12 lg:items-center lg:gap-10"
+  data-kind="exhibition"
+  data-reveal-item
+>
+  <div class="relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-surface lg:col-span-7">
+    <img
+      src={withBase(exhibition.coverA)}
+      alt={`${exhibition.title} — primary view`}
+      loading="lazy"
+      class="h-full w-full object-cover transition-all duration-500 ease-out group-hover:scale-[1.03] group-hover:opacity-0"
+    />
+    <img
+      src={withBase(exhibition.coverB)}
+      alt={`${exhibition.title} — alternate view`}
+      loading="lazy"
+      class="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-500 ease-out group-hover:scale-[1.03] group-hover:opacity-100"
+    />
+    <div
+      class="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-between bg-white/85 px-4 py-2 text-black opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100"
+    >
+      <span class="font-mono text-[10px] uppercase tracking-[0.14em]">{exhibition.tag}</span>
+      <span class="rounded-full bg-black px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-white">
+        View
+      </span>
+    </div>
+  </div>
+
+  <div class="flex flex-col justify-between lg:col-span-5 lg:py-2">
+    <div class="flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+      <span>{exhibition.date}</span>
+      <span>({indexLabel})</span>
+    </div>
+
+    <h3 class="mt-4 text-2xl font-medium leading-tight tracking-tight text-white transition-opacity duration-200 group-hover:opacity-80 sm:text-3xl">
+      {exhibition.title}
+    </h3>
+
+    <p class="mt-4 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+      {exhibition.excerpt}
+    </p>
+
+    <div class="mt-6 flex items-center gap-4">
+      <span class="inline-flex items-center rounded-full border border-border-strong px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white transition-colors duration-300 group-hover:border-white group-hover:bg-white group-hover:text-black">
+        View Entry
+      </span>
+      <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-subtle">
+        {exhibition.tag}
+      </span>
+    </div>
+  </div>
+</a>

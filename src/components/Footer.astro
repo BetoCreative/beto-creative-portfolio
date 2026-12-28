@@ -1,0 +1,199 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import { isPlaceholderUrl, portfolio } from '../data/portfolio';
+import { withBase } from '../utils/url';
+
+const stripItems = [
+  ...portfolio.projects.slice(0, 6).map((p) => ({
+    src: p.coverA,
+    alt: p.title,
+    href: `/work/${p.slug}`,
+  })),
+  ...portfolio.exhibitions.slice(0, 2).map((e) => ({
+    src: e.coverA,
+    alt: e.title,
+    href: `/exhibition/${e.slug}`,
+  })),
+];
+
+const quickLinks = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Gallery', href: withBase('/gallery') },
+  { label: 'Work', href: withBase('/#projects') },
+  { label: 'Contact', href: withBase('/#contact') },
+];
+
+const networks = [
+  { label: 'Instagram', url: portfolio.brand.socials.instagram },
+  { label: 'Instagram (Personal)', url: portfolio.brand.socials.instagramPersonal },
+  { label: 'Facebook', url: portfolio.brand.socials.facebook },
+  { label: 'YouTube', url: portfolio.brand.socials.youtube },
+  { label: 'Social Portal', url: portfolio.brand.socials.socialPortal },
+];
+
+const keywords = ['Independent', 'Conceptual', 'Interdisciplinary', 'Creative'];
+---
+
+<footer id="contact" class="mt-24 bg-black pt-12">
+  <div class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)]">
+    <SectionHeader left="FINAL SECTION" center={portfolio.brand.years} right="WRAP" />
+  </div>
+
+  <!-- Compact thumbnail strip -->
+  <div class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)] pb-12">
+    <div class="grid grid-cols-4 gap-3 sm:grid-cols-8 sm:gap-4">
+      {stripItems.map((item) => (
+        <a
+          href={withBase(item.href)}
+          class="group block overflow-hidden rounded-lg border border-border bg-surface"
+        >
+          <img
+            src={withBase(item.src)}
+            alt={item.alt}
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          />
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <!-- Full-width inverted white keyword band (matches reference) -->
+  <div class="w-full bg-white py-4 text-black sm:py-5">
+    <div class="mx-auto flex w-full flex-wrap items-center justify-between gap-4 px-[clamp(1rem,2.5vw,2rem)]">
+      {keywords.map((word) => (
+        <span class="font-mono text-xs font-medium uppercase tracking-[0.14em] sm:text-sm">
+          {word}
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <!-- Closing bio, copyable email & back to top -->
+  <div class="mx-auto max-w-3xl px-[clamp(1rem,2.5vw,2rem)] py-20 text-center sm:py-28">
+    <p class="text-lg leading-relaxed text-white/90 sm:text-xl">
+      {portfolio.footerBio}
+    </p>
+
+    <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <button
+        type="button"
+        data-copy-email={portfolio.brand.email}
+        class="editorial-pill"
+        aria-live="polite"
+      >
+        <span data-copy-label>{portfolio.brand.email}</span>
+        <span
+          data-copy-status
+          class="hidden rounded-full bg-black px-2 py-0.5 font-mono text-[10px] tracking-[0.1em] text-white"
+        >
+          Copied
+        </span>
+      </button>
+
+      <a href="#top" class="editorial-pill">Back To Top</a>
+    </div>
+  </div>
+
+  <!-- Quick Links & Networks -->
+  <div class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)]">
+    <div class="grid grid-cols-1 gap-8 border-t border-border py-10 sm:grid-cols-2">
+      <div>
+        <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+          Quick Links
+        </h3>
+        <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+          {quickLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-sm text-white transition-opacity duration-200 hover:opacity-70"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="sm:text-right">
+        <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+          Networks
+        </h3>
+        <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 sm:justify-end">
+          {networks.map((net) => {
+            const pending = isPlaceholderUrl(net.url);
+            return (
+              <li>
+                {pending ? (
+                  <span
+                    class="cursor-default text-sm text-subtle"
+                    title="Placeholder URL — configure in src/data/portfolio.json"
+                  >
+                    {net.label}
+                  </span>
+                ) : (
+                  <a
+                    href={net.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-sm text-white transition-opacity duration-200 hover:opacity-70"
+                  >
+                    {net.label}
+                  </a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-border py-6 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+      <span>{portfolio.brand.years} {portfolio.brand.name}</span>
+      <span>{portfolio.brand.location}</span>
+    </div>
+  </div>
+
+  <script is:inline>
+    document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const email = btn.getAttribute('data-copy-email') || '';
+        const status = btn.querySelector('[data-copy-status]');
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(email);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = email;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          if (status) {
+            btn.classList.add('editorial-pill-active');
+            status.classList.remove('hidden');
+            setTimeout(() => {
+              status.classList.add('hidden');
+              btn.classList.remove('editorial-pill-active');
+            }, 1800);
+          }
+        } catch {
+          if (status) {
+            btn.classList.add('editorial-pill-active');
+            status.textContent = 'Copy manually';
+            status.classList.remove('hidden');
+            setTimeout(() => {
+              status.textContent = 'Copied';
+              status.classList.add('hidden');
+              btn.classList.remove('editorial-pill-active');
+            }, 2200);
+          }
+        }
+      });
+    });
+  </script>
+</footer>

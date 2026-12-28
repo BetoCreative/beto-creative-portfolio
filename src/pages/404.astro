@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { portfolio } from '../data/portfolio';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title={`404 — ${portfolio.brand.name}`}
+  description="Page not found."
+  noindex={true}
+>
+  <section class="mx-auto flex min-h-[65vh] max-w-3xl flex-col items-center justify-center px-[clamp(1rem,2.5vw,2rem)] py-24 text-center">
+    <p class="font-mono text-xs uppercase tracking-[0.16em] text-muted">
+      Error / Route Not Found
+    </p>
+    <h1 class="mt-4 text-[clamp(5rem,18vw,12rem)] font-semibold leading-none tracking-[-0.06em] text-white">
+      404
+    </h1>
+    <p class="mt-6 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+      The requested archive entry or route does not exist on this site.
+    </p>
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+      <a href={withBase('/')} class="editorial-pill">Back to Home</a>
+      <a href={withBase('/gallery')} class="editorial-pill">Browse Gallery</a>
+    </div>
+  </section>
+</BaseLayout>

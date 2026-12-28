@@ -1,0 +1,45 @@
+---
+import { portfolio } from '../data/portfolio';
+import { withBase } from '../utils/url';
+
+const navLinks = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Gallery', href: withBase('/gallery') },
+  { label: 'Work', href: withBase('/#projects') },
+  { label: 'Contact', href: withBase('/#contact') },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-border bg-black/90 backdrop-blur-md">
+  <div
+    class="mx-auto grid w-full grid-cols-2 items-center gap-x-4 gap-y-2 px-[clamp(1rem,2.5vw,2rem)] py-4 md:grid-cols-3"
+  >
+    <a
+      href={withBase('/')}
+      class="justify-self-start text-sm font-semibold tracking-tight text-white transition-opacity duration-200 hover:opacity-75 sm:text-base"
+    >
+      {portfolio.brand.name}
+    </a>
+
+    <nav
+      aria-label="Primary navigation"
+      class="order-3 col-span-2 flex flex-wrap items-center gap-x-5 gap-y-1 md:order-2 md:col-span-1 md:justify-center"
+    >
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="font-mono text-[11px] uppercase tracking-[0.1em] text-muted transition-colors duration-200 hover:text-white"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div
+      class="order-2 justify-self-end text-right font-mono text-[10px] leading-tight text-muted md:order-3 sm:text-[11px]"
+    >
+      <span class="block text-white/90">Based in {portfolio.brand.location}</span>
+      <span class="block text-muted">— {portfolio.brand.role}</span>
+    </div>
+  </div>
+</header>

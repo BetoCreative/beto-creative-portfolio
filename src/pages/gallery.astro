@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import { portfolio } from '../data/portfolio';
+import { withBase } from '../utils/url';
+
+const items = [
+  ...portfolio.projects.map((p) => ({
+    kind: 'project' as const,
+    href: `/work/${p.slug}`,
+    title: p.title,
+    label: p.category,
+    meta: p.year,
+    index: p.index,
+    coverA: p.coverA,
+    coverB: p.coverB,
+  })),
+  ...portfolio.exhibitions.map((e, i) => ({
+    kind: 'exhibition' as const,
+    href: `/exhibition/${e.slug}`,
+    title: e.title,
+    label: e.tag,
+    meta: e.date,
+    index: `E${String(i + 1).padStart(2, '0')}`,
+    coverA: e.coverA,
+    coverB: e.coverB,
+  })),
+];
+---
+
+<BaseLayout
+  title={`Gallery — ${portfolio.brand.name}`}
+  description="Filterable archive of projects and exhibitions by Beto.Creative."
+>
+  <section class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)] pt-8 sm:pt-12">
+    <SectionHeader left="ARCHIVE" center={portfolio.brand.years} right="GALLERY" />
+
+    <div class="flex flex-col justify-between gap-6 pb-12 sm:flex-row sm:items-end">
+      <div data-reveal="heading">
+        <h1 class="text-[clamp(2.8rem,8vw,6.5rem)] font-semibold leading-[0.94] tracking-[-0.045em] text-white">
+          Gallery
+        </h1>
+        <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+          {portfolio.projects.length} Projects · {portfolio.exhibitions.length} Exhibitions
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter gallery items">
+        <button type="button" data-filter="all" class="editorial-pill editorial-pill-active">
+          All ({items.length})
+        </button>
+        <button type="button" data-filter="project" class="editorial-pill">
+          Projects ({portfolio.projects.length})
+        </button>
+        <button type="button" data-filter="exhibition" class="editorial-pill">
+          Exhibitions ({portfolio.exhibitions.length})
+        </button>
+      </div>
+    </div>
+
+    <div
+      class="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
+      id="gallery-grid"
+      data-reveal-group
+    >
+      {items.map((item) => (
+        <a
+          href={withBase(item.href)}
+          data-gallery-item
+          data-reveal-item
+          data-kind={item.kind}
+          class="group block"
+        >
+          <div class="relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-surface">
+            <img
+              src={withBase(item.coverA)}
+              alt={`${item.title} — primary view`}
+              loading="lazy"
+              class="h-full w-full object-cover transition-all duration-500 ease-out group-hover:scale-[1.03] group-hover:opacity-0"
+            />
+            <img
+              src={withBase(item.coverB)}
+              alt={`${item.title} — alternate view`}
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-500 ease-out group-hover:scale-[1.03] group-hover:opacity-100"
+            />
+            <div
+              class="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-between bg-white/85 px-4 py-2 text-black opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100"
+            >
+              <span class="font-mono text-[10px] uppercase tracking-[0.14em]">{item.label}</span>
+              <span class="rounded-full bg-black px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-white">
+                View
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-3 flex items-baseline justify-between gap-4 border-b border-border pb-3">
+            <h2 class="text-base font-medium tracking-tight text-white group-hover:opacity-80 sm:text-lg">
+              {item.title}
+            </h2>
+            <span class="shrink-0 font-mono text-[11px] text-muted">({item.index})</span>
+          </div>
+
+          <div class="mt-2 flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+            <span>{item.label}</span>
+            <span>{item.meta}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));
+    const galleryItems = Array.from(document.querySelectorAll('[data-gallery-item]'));
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter') || 'all';
+        filterButtons.forEach((b) => b.classList.toggle('editorial-pill-active', b === btn));
+        galleryItems.forEach((item) => {
+          const kind = item.getAttribute('data-kind');
+          const visible = filter === 'all' || kind === filter;
+          item.classList.toggle('hidden', !visible);
+        });
+      });
+    });
+  </script>
+</BaseLayout>

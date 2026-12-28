@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import { portfolio } from '../../data/portfolio';
+import { withBase } from '../../utils/url';
+import type { ExhibitionItem } from '../../types/portfolio';
+
+export function getStaticPaths() {
+  return portfolio.exhibitions.map((exhibition, idx) => ({
+    params: { slug: exhibition.slug },
+    props: {
+      exhibition,
+      indexLabel: String(idx + 1).padStart(2, '0'),
+      prevExhibition:
+        portfolio.exhibitions[(idx - 1 + portfolio.exhibitions.length) % portfolio.exhibitions.length],
+      nextExhibition: portfolio.exhibitions[(idx + 1) % portfolio.exhibitions.length],
+    },
+  }));
+}
+
+interface Props {
+  exhibition: ExhibitionItem;
+  indexLabel: string;
+  prevExhibition: ExhibitionItem;
+  nextExhibition: ExhibitionItem;
+}
+
+const { exhibition, indexLabel, prevExhibition, nextExhibition } = Astro.props;
+---
+
+<BaseLayout
+  title={`${exhibition.title} — ${portfolio.brand.name}`}
+  description={exhibition.excerpt}
+  ogImage={exhibition.coverA}
+>
+  <article class="mx-auto w-full px-[clamp(1rem,2.5vw,2rem)] pt-8 sm:pt-12">
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <a
+        href={withBase('/#exhibitions')}
+        class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted transition-colors duration-200 hover:text-white"
+      >
+        ← Back to Exhibitions
+      </a>
+      <a
+        href={withBase('/gallery')}
+        class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted transition-colors duration-200 hover:text-white"
+      >
+        Gallery ↗
+      </a>
+    </div>
+
+    <SectionHeader left={`EXHIBITION ${indexLabel}`} center={exhibition.date} right={exhibition.tag} />
+
+    <div class="grid grid-cols-1 gap-8 pb-14 lg:grid-cols-12 lg:items-end" data-reveal="heading">
+      <div class="lg:col-span-8">
+        <h1 class="text-[clamp(2.2rem,6vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-white">
+          {exhibition.title}
+        </h1>
+      </div>
+
+      <div class="lg:col-span-4">
+        <p class="text-base leading-relaxed text-muted sm:text-lg">{exhibition.excerpt}</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 pb-16 md:grid-cols-2" data-reveal-group>
+      <figure data-reveal-item>
+        <div class="overflow-hidden rounded-xl border border-border bg-surface">
+          <img
+            src={withBase(exhibition.coverA)}
+            alt={`${exhibition.title} — plate A`}
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+        <figcaption class="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          Documentation 01 — Primary
+        </figcaption>
+      </figure>
+
+      <figure data-reveal-item>
+        <div class="overflow-hidden rounded-xl border border-border bg-surface">
+          <img
+            src={withBase(exhibition.coverB)}
+            alt={`${exhibition.title} — plate B`}
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+        <figcaption class="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          Documentation 02 — Alternate
+        </figcaption>
+      </figure>
+    </div>
+
+    <dl class="grid grid-cols-2 gap-6 border-y border-border py-8 sm:grid-cols-3">
+      <div>
+        <dt class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Date</dt>
+        <dd class="mt-2 text-sm text-white">{exhibition.date}</dd>
+      </div>
+      <div>
+        <dt class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Tag</dt>
+        <dd class="mt-2 text-sm text-white">{exhibition.tag}</dd>
+      </div>
+      <div>
+        <dt class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Archive</dt>
+        <dd class="mt-2">
+          <a
+            href={withBase('/gallery')}
+            class="text-sm text-white underline decoration-border-strong underline-offset-4 hover:decoration-white"
+          >
+            Browse Full Gallery
+          </a>
+        </dd>
+      </div>
+    </dl>
+
+    <nav aria-label="Exhibition navigation" class="grid grid-cols-1 gap-6 py-12 sm:grid-cols-2">
+      <a
+        href={withBase(`/exhibition/${prevExhibition.slug}`)}
+        class="group rounded-xl border border-border bg-surface p-6 transition-colors duration-200 hover:border-white/40"
+      >
+        <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          ← Previous Exhibition
+        </span>
+        <p class="mt-2 text-xl font-medium text-white group-hover:opacity-80">
+          {prevExhibition.title}
+        </p>
+      </a>
+
+      <a
+        href={withBase(`/exhibition/${nextExhibition.slug}`)}
+        class="group rounded-xl border border-border bg-surface p-6 transition-colors duration-200 hover:border-white/40 sm:text-right"
+      >
+        <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          Next Exhibition →
+        </span>
+        <p class="mt-2 text-xl font-medium text-white group-hover:opacity-80">
+          {nextExhibition.title}
+        </p>
+      </a>
+    </nav>
+  </article>
+</BaseLayout>
